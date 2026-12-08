@@ -1,0 +1,6 @@
+{
+  "name": "LEAPS — Learning Exchange & Partners Services",
+  "description": "Official organisation profile and donation platform for LEAPS Pakistan: Small Leaps in Learning, Giant Leaps in Life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
