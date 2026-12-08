@@ -38,12 +38,73 @@ const PAGE_TO_HASH: Record<PageRoute, string> = {
   terms: '#terms-and-conditions',
 };
 
+const SEO_META: Record<PageRoute, { title: string; description: string }> = {
+  home: {
+    title: 'LEAPS Pakistan – Education, Mentorship & Donations',
+    description:
+      'Support LEAPS (Learning Exchange & Partners Services) in Pakistan: girls scholarships, teacher coaching, autism child support, and WASH school projects.',
+  },
+  about: {
+    title: 'About LEAPS – Vision, Mission & Leadership | Peshawar',
+    description:
+      'Learn about LEAPS (Learning Exchange & Partners Services), Founder Dr. Nasir Azam, Operations Manager Atal Rehman Sahibzada, and our core values.',
+  },
+  programmes: {
+    title: 'Programmes & Services – LEAPS Pakistan',
+    description:
+      'Explore private school collaboration, teacher development, executive coaching, and child psychology & autism support across Pakistan.',
+  },
+  impact: {
+    title: 'Impact, Future Plans & Gallery – LEAPS Pakistan',
+    description:
+      'Discover LEAPS future initiatives for girls scholarships, autism child centre, field photography, testimonials, and frequently asked questions.',
+  },
+  donate: {
+    title: 'Donate Now – Support LEAPS Pakistan (IBAN, JazzCash, Easypaisa)',
+    description:
+      'Make a donation to LEAPS Pakistan via Bank Transfer (IBAN PK87KHYB0166003009121624), JazzCash, or Easypaisa to fund education and child care.',
+  },
+  contact: {
+    title: 'Contact Us – LEAPS Secretariat, Hayatabad, Peshawar',
+    description:
+      'Partner with LEAPS Pakistan. Reach our Hayatabad, Peshawar office at info@leaps.edu.pk, Leapspakistan@gmail.com, 0324-9835152, or 0332-5521018.',
+  },
+  privacy: {
+    title: 'Privacy Policy – LEAPS Pakistan',
+    description:
+      'Read the institutional privacy and child safeguarding policy of Learning Exchange & Partners Services (LEAPS), Peshawar.',
+  },
+  terms: {
+    title: 'Terms & Conditions – LEAPS Pakistan',
+    description:
+      'Review the terms and conditions governing donations, pledges, and school partnerships with LEAPS Pakistan.',
+  },
+};
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(() => {
     const hash = window.location.hash;
     return HASH_TO_PAGE[hash] || 'home';
   });
   const [selectedCauseId, setSelectedCauseId] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const meta = SEO_META[currentPage];
+    document.title = meta.title;
+
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) {
+      descTag.setAttribute('content', meta.description);
+    }
+    const ogTitleTag = document.querySelector('meta[property="og:title"]');
+    if (ogTitleTag) {
+      ogTitleTag.setAttribute('content', meta.title);
+    }
+    const ogDescTag = document.querySelector('meta[property="og:description"]');
+    if (ogDescTag) {
+      ogDescTag.setAttribute('content', meta.description);
+    }
+  }, [currentPage]);
 
   useEffect(() => {
     const onHashChange = () => {

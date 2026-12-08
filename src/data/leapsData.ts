@@ -89,6 +89,12 @@ export const LEAPS_CONTACT = {
       tel: '+923325521018',
     },
   ],
+  bankAccount: {
+    accountTitle: 'LEAPS',
+    accountNumber: '3009121624',
+    currency: 'PKR (Pakistani Rupees)',
+    iban: 'PK87KHYB0166003009121624',
+  },
 };
 
 export const NAME_MEANINGS = [
