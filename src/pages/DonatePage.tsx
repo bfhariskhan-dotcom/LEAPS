@@ -40,7 +40,7 @@ const CHANNELS = [
   {
     id: 'bank',
     label: 'Bank Transfer / IBFT',
-    detail: 'Direct PKR transfer to LEAPS official bank account & IBAN',
+    detail: 'Direct transfer to LEAPS official bank account & IBAN',
     icon: Building,
   },
   {
@@ -59,11 +59,12 @@ const CHANNELS = [
 
 const STORAGE_KEY = 'leaps_pledge_history_v1';
 
-const CopyFieldRow: React.FC<{
+const DetailFieldRow: React.FC<{
   label: string;
   value: string;
   mono?: boolean;
-}> = ({ label, value, mono = false }) => {
+  copyable?: boolean;
+}> = ({ label, value, mono = false, copyable = false }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -86,54 +87,54 @@ const CopyFieldRow: React.FC<{
           {value}
         </p>
       </div>
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8D0C3] bg-white hover:bg-[#F2EDE6] text-xs font-medium text-[#1C1917] transition-colors cursor-pointer"
-        aria-label={`Copy ${label}`}
-      >
-        {copied ? (
-          <>
-            <Check className="w-3.5 h-3.5 text-[#4F6A44]" />
-            <span className="text-[#4F6A44]">Copied</span>
-          </>
-        ) : (
-          <>
-            <Copy className="w-3.5 h-3.5 text-[#6F1D24]" />
-            <span>Copy</span>
-          </>
-        )}
-      </button>
+      {copyable && (
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8D0C3] bg-white hover:bg-[#F7EFE6] text-xs font-medium text-[#1C1917] transition-colors cursor-pointer"
+          aria-label={`Copy ${label}`}
+        >
+          {copied ? (
+            <>
+              <Check className="w-3.5 h-3.5 text-[#4F6A44]" />
+              <span className="text-[#4F6A44]">Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="w-3.5 h-3.5 text-[#6F1D24]" />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      )}
     </div>
   );
 };
 
 const BankAccountPanel: React.FC = () => (
-  <div className="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4 sm:p-5">
-    <div className="flex items-center gap-2 pb-3 border-b border-[#E5DFD5]">
+  <div className="rounded-xl bg-[#F7EFE6]/65 border border-[#DEC6AE] p-4 sm:p-5">
+    <div className="flex items-center gap-2 pb-3 border-b border-[#DEC6AE]">
       <Building className="w-4 h-4 text-[#6F1D24] shrink-0" />
       <p className="text-xs uppercase tracking-wider font-semibold text-[#6F1D24]">
-        Official Bank Account Details
+        Bank Account Details
       </p>
     </div>
     <div className="mt-1">
-      <CopyFieldRow
+      <DetailFieldRow
         label="Account Title / Beneficial Owner"
         value={LEAPS_CONTACT.bankAccount.accountTitle}
       />
-      <CopyFieldRow
+      <DetailFieldRow
         label="Account Number"
         value={LEAPS_CONTACT.bankAccount.accountNumber}
         mono
+        copyable
       />
-      <CopyFieldRow
-        label="Account Currency"
-        value={LEAPS_CONTACT.bankAccount.currency}
-      />
-      <CopyFieldRow
+      <DetailFieldRow
         label="IBAN"
         value={LEAPS_CONTACT.bankAccount.iban}
         mono
+        copyable
       />
     </div>
   </div>
@@ -373,28 +374,20 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                   </div>
                 </dl>
 
-                {/* Show Bank Account or JazzCash / Easypaisa Instructions */}
                 {submittedPledge.channel.includes('Bank') ? (
                   <BankAccountPanel />
                 ) : (
                   <div className="rounded-xl bg-[#EFF4EC] border border-[#4F6A44]/25 p-5 space-y-2 text-sm text-[#1C1917]">
                     <p className="font-semibold text-[#4F6A44]">
-                      {submittedPledge.channel} Transfer Coordination
+                      {submittedPledge.channel} Transfer Details
                     </p>
                     <p className="leading-relaxed">
-                      Send via {submittedPledge.channel} and share your transaction slip with reference{' '}
-                      <span className="font-mono font-semibold">{submittedPledge.id}</span> to{' '}
-                      <strong>0332-5521018 (Atal Rehman Sahibzada)</strong> or{' '}
-                      <strong>0324-9835152 (Dr. Nasir Azam)</strong>.
+                      Send via {submittedPledge.channel} to <strong>0324-9835152 (Dr. Nasir Azam)</strong> or{' '}
+                      <strong>0332-5521018 (Atal Rehman Sahibzada)</strong> with reference{' '}
+                      <span className="font-mono font-semibold">{submittedPledge.id}</span>.
                     </p>
                   </div>
                 )}
-
-                <div className="p-4 rounded-xl bg-[#F7ECEE] border border-[#6F1D24]/20 text-sm text-[#292524]">
-                  After completing your transfer, send a screenshot with reference{' '}
-                  <span className="font-mono font-semibold">{submittedPledge.id}</span> on WhatsApp or email{' '}
-                  <strong>{LEAPS_CONTACT.emailOfficial}</strong> for your official receipt.
-                </div>
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-3">
@@ -436,7 +429,6 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                 {/* Left Column: Donation Configurator + Form */}
                 <div className="lg:col-span-7 xl:col-span-8 bg-white border border-[#E5DFD5] rounded-2xl p-5 sm:p-8 lg:p-10">
                   <form onSubmit={handleSubmit} noValidate className="space-y-8">
-                    {/* Step 1: Select Cause */}
                     <div>
                       <h2 className="font-display text-2xl font-semibold text-[#1C1917] mb-4">
                         01. Choose an Initiative
@@ -471,7 +463,6 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                       </div>
                     </div>
 
-                    {/* Step 2: Currency, Frequency & Amount */}
                     <div className="pt-6 border-t border-[#E5DFD5] space-y-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <h2 className="font-display text-2xl font-semibold text-[#1C1917]">
@@ -578,7 +569,6 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                       </div>
                     </div>
 
-                    {/* Step 3: Payment Channel (Bank Account, JazzCash, Easypaisa) */}
                     <div className="pt-6 border-t border-[#E5DFD5] space-y-4">
                       <h2 className="font-display text-2xl font-semibold text-[#1C1917]">
                         03. Payment Method
@@ -617,27 +607,28 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                       {channel === 'bank' ? (
                         <BankAccountPanel />
                       ) : (
-                        <div className="rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] p-4 sm:p-5 space-y-2">
+                        <div className="rounded-xl bg-[#F7EFE6]/65 border border-[#DEC6AE] p-4 sm:p-5 space-y-2">
                           <p className="text-xs uppercase tracking-wider font-semibold text-[#4F6A44]">
-                            {channel === 'jazzcash' ? 'JazzCash' : 'Easypaisa'} Account Numbers
+                            {channel === 'jazzcash' ? 'JazzCash' : 'Easypaisa'} Accounts
                           </p>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <CopyFieldRow
-                              label="Dr. Nasir Azam (Managing Director)"
+                            <DetailFieldRow
+                              label="Dr. Nasir Azam"
                               value="0324-9835152"
                               mono
+                              copyable
                             />
-                            <CopyFieldRow
-                              label="Atal Rehman Sahibzada (Operations)"
+                            <DetailFieldRow
+                              label="Atal Rehman Sahibzada"
                               value="0332-5521018"
                               mono
+                              copyable
                             />
                           </div>
                         </div>
                       )}
                     </div>
 
-                    {/* Step 4: Donor Details */}
                     <div className="pt-6 border-t border-[#E5DFD5] space-y-4">
                       <h2 className="font-display text-2xl font-semibold text-[#1C1917]">
                         04. Donor Details
@@ -753,7 +744,7 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                   </form>
                 </div>
 
-                {/* Right Column: Instant Bank Details, Mobile Wallets & Accountability */}
+                {/* Right Column: Instant Bank Details, JazzCash & Easypaisa, Accountability */}
                 <aside className="lg:col-span-5 xl:col-span-4 space-y-6">
                   <div className="bg-white border border-[#E5DFD5] rounded-2xl p-5 sm:p-6 space-y-4">
                     <div className="flex items-center gap-2.5 text-[#6F1D24]">
@@ -772,18 +763,17 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                         JazzCash &amp; Easypaisa
                       </h3>
                     </div>
-                    <p className="text-sm text-[#57534E]">
-                      Coordinate mobile wallet transfers directly with our leadership:
-                    </p>
-                    <CopyFieldRow
+                    <DetailFieldRow
                       label="Dr. Nasir Azam"
                       value="0324-9835152"
                       mono
+                      copyable
                     />
-                    <CopyFieldRow
+                    <DetailFieldRow
                       label="Atal Rehman Sahibzada"
                       value="0332-5521018"
                       mono
+                      copyable
                     />
                   </div>
 
@@ -795,7 +785,7 @@ export const DonatePage: React.FC<DonatePageProps> = ({ initialCauseId }) => {
                       </h3>
                     </div>
                     <p className="text-sm text-[#44403C] leading-relaxed">
-                      Official receipts are issued from our Peshawar secretariat at {LEAPS_CONTACT.address}.
+                      Official receipts are issued from {LEAPS_CONTACT.address}.
                     </p>
                     <p className="text-xs text-[#57534E]">
                       {LEAPS_CONTACT.emailOfficial} · {LEAPS_CONTACT.emailPrimary}

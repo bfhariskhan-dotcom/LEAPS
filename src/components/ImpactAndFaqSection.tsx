@@ -2,18 +2,22 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, Quote } from 'lucide-react';
 import { FAQS, TESTIMONIALS } from '../data/leapsData';
-import { EASE_OUT_EXPO, Reveal, StaggerContainer, StaggerItem } from './MotionPrimitives';
+import { EASE_OUT_EXPO, SlideIn } from './MotionPrimitives';
+import { SlideCarousel } from './SlideCarousel';
 
 export const ImpactAndFaqSection: React.FC = () => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
     <>
-      {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 lg:py-24 bg-white">
+      {/* Testimonials Carousel Section */}
+      <section
+        id="testimonials"
+        className="py-20 lg:py-24 bg-white overflow-x-clip"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E5DFD5]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E5DFD5]">
+            <SlideIn direction="left">
               <div>
                 <p className="text-xs uppercase tracking-widest font-semibold text-[#4F6A44] mb-2">
                   Testimonials
@@ -22,47 +26,55 @@ export const ImpactAndFaqSection: React.FC = () => {
                   Voices from Schools &amp; Families
                 </h2>
               </div>
+            </SlideIn>
+            <SlideIn direction="right" delay={0.08}>
               <p className="text-sm sm:text-base text-[#57534E] max-w-sm">
-                Feedback from partner educators and parents.
+                Swipe or tap through feedback from partner educators and parents.
               </p>
-            </div>
-          </Reveal>
+            </SlideIn>
+          </div>
 
-          <StaggerContainer className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {TESTIMONIALS.map((item) => (
-              <StaggerItem key={item.name}>
-                <article className="h-full flex flex-col justify-between p-6 sm:p-8 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] transition-colors duration-200 hover:border-[#B69148]">
-                  <div>
-                    <div className="flex items-center justify-between gap-4 mb-5">
-                      <span className="text-xs font-medium text-[#6F1D24]">
-                        {item.focus}
-                      </span>
-                      <Quote className="w-5 h-5 text-[#B69148] shrink-0" strokeWidth={1.6} />
-                    </div>
-                    <p className="text-base sm:text-[17px] text-[#292524] leading-relaxed">
-                      “{item.quote}”
-                    </p>
+          <div className="mt-10">
+            <SlideCarousel
+              items={TESTIMONIALS}
+              autoPlayMs={6000}
+              arrowStyle="bottom"
+              renderSlide={(item) => (
+                <article className="p-6 sm:p-10 rounded-2xl bg-[#FAF8F5] border border-[#E5DFD5]">
+                  <div className="flex items-center justify-between gap-4 mb-5">
+                    <span className="text-xs sm:text-sm font-medium text-[#6F1D24]">
+                      {item.focus}
+                    </span>
+                    <Quote
+                      className="w-6 h-6 text-[#B69148] shrink-0"
+                      strokeWidth={1.6}
+                    />
                   </div>
-
+                  <p className="font-display italic text-xl sm:text-2xl text-[#1C1917] leading-relaxed">
+                    “{item.quote}”
+                  </p>
                   <div className="mt-6 pt-5 border-t border-[#E5DFD5]">
                     <p className="font-display font-semibold text-lg text-[#1C1917]">
                       {item.name}
                     </p>
-                    <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">
+                    <p className="text-sm text-[#57534E] mt-0.5">
                       {item.role} · {item.organisation}
                     </p>
                   </div>
                 </article>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+              )}
+            />
+          </div>
         </div>
       </section>
 
       {/* FAQs Section */}
-      <section id="faqs" className="py-20 lg:py-24 bg-[#FAF8F5] border-t border-[#E5DFD5]">
+      <section
+        id="faqs"
+        className="py-20 lg:py-24 bg-[#FAF8F5] border-t border-[#E5DFD5] overflow-x-clip"
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
+          <SlideIn direction="down">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <p className="text-xs uppercase tracking-widest font-semibold text-[#6F1D24] mb-2">
                 FAQs
@@ -74,13 +86,17 @@ export const ImpactAndFaqSection: React.FC = () => {
                 Quick answers on donations, school programmes and care.
               </p>
             </div>
-          </Reveal>
+          </SlideIn>
 
           <div className="space-y-3">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
-                <Reveal key={faq.question} delay={idx * 0.04}>
+                <SlideIn
+                  key={faq.question}
+                  direction={idx % 2 === 0 ? 'left' : 'right'}
+                  delay={idx * 0.04}
+                >
                   <div className="bg-white border border-[#E5DFD5] rounded-xl overflow-hidden transition-colors duration-150 hover:border-[#C7BBAE]">
                     <button
                       type="button"
@@ -114,7 +130,7 @@ export const ImpactAndFaqSection: React.FC = () => {
                       )}
                     </AnimatePresence>
                   </div>
-                </Reveal>
+                </SlideIn>
               );
             })}
           </div>

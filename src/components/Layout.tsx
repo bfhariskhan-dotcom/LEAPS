@@ -71,19 +71,21 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1C1917] relative">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1C1917] relative overflow-x-clip w-full">
       <ScrollProgressBar />
       <CursorGlow />
 
-      {/* Top Navigation Bar: Strict 3-Zone Contract. Brand Zone has Logo Image ONLY (zero adjacent text/heading). */}
+      {/* Top Navigation Bar:
+          Mobile (<md): ONLY Logo on left + 3-line Menu button on right; Donate Now inside mobile drawer.
+          Desktop (>=md): Strict 3-zone bar (Logo — 5 links — Donate Now CTA). */}
       <header
-        className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
+        className={`sticky top-0 z-40 transition-colors duration-200 border-b w-full ${
           scrolled
             ? 'bg-white/95 backdrop-blur-md border-[#E5DFD5] shadow-[0_1px_12px_rgba(28,25,23,0.05)]'
             : 'bg-white border-[#E5DFD5]/80'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4 md:gap-8">
           {/* Zone 1: Logo Image Only — No text or heading beside the logo */}
           <button
             type="button"
@@ -96,12 +98,12 @@ export const Layout: React.FC<LayoutProps> = ({
               fallback={LEAPS_IMAGES.logo.fallback}
               alt={LEAPS_IMAGES.logo.alt}
               loading="eager"
-              className="h-10 sm:h-12 w-auto object-contain"
+              className="h-10 sm:h-12 w-auto max-w-[175px] sm:max-w-none object-contain"
               containerClassName="h-10 sm:h-12 w-36 rounded"
             />
           </button>
 
-          {/* Zone 2: 5 Clean Single-Line Navigation Links */}
+          {/* Zone 2: Desktop Single-Line Navigation Links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-6 lg:gap-8"
@@ -132,12 +134,12 @@ export const Layout: React.FC<LayoutProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: 1 Primary CTA + Mobile Drawer Trigger */}
+          {/* Zone 3: Desktop Donate CTA + Mobile 3-Line Menu Button Only */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleNavClick('donate')}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1D24]"
+              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1D24]"
             >
               <HeartHandshake className="w-4 h-4 shrink-0" />
               <span>Donate Now</span>
@@ -155,17 +157,17 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer containing Nav Links + Donate Now CTA */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
               className="md:hidden border-t border-[#E5DFD5] bg-white px-4 py-4 shadow-lg"
             >
-              <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
+              <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
                 {NAV_ITEMS.map((item) => (
                   <button
                     key={item.route}
@@ -180,6 +182,16 @@ export const Layout: React.FC<LayoutProps> = ({
                     {item.label}
                   </button>
                 ))}
+                <div className="pt-3 mt-2 border-t border-[#E5DFD5]">
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('donate')}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-base font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] rounded-xl transition-colors cursor-pointer"
+                  >
+                    <HeartHandshake className="w-5 h-5 shrink-0" />
+                    <span>Donate Now</span>
+                  </button>
+                </div>
               </nav>
             </motion.div>
           )}
@@ -187,13 +199,12 @@ export const Layout: React.FC<LayoutProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 relative z-10">{children}</main>
+      <main className="flex-1 relative z-10 w-full overflow-x-clip">{children}</main>
 
       {/* Light-Theme Institutional Footer: Logo Image ONLY in brand column — NO text or heading beside the logo */}
-      <footer className="bg-white text-[#1C1917] border-t border-[#E5DFD5] relative z-10">
+      <footer className="bg-white text-[#1C1917] border-t border-[#E5DFD5] relative z-10 w-full overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-            {/* Brand Column — Logo image alone with zero adjacent heading/text */}
             <div className="lg:col-span-4 space-y-5">
               <button
                 type="button"
@@ -219,7 +230,6 @@ export const Layout: React.FC<LayoutProps> = ({
               </p>
             </div>
 
-            {/* Navigation Column */}
             <div className="lg:col-span-2 space-y-4">
               <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#6F1D24]">
                 Pages
@@ -248,7 +258,6 @@ export const Layout: React.FC<LayoutProps> = ({
               </ul>
             </div>
 
-            {/* Community & Legal Column */}
             <div className="lg:col-span-3 space-y-4">
               <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#6F1D24]">
                 Community &amp; Legal
@@ -302,7 +311,6 @@ export const Layout: React.FC<LayoutProps> = ({
               </ul>
             </div>
 
-            {/* Contact Column */}
             <div className="lg:col-span-3 space-y-4">
               <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#6F1D24]">
                 Peshawar Secretariat
@@ -314,7 +322,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-[#6F1D24] shrink-0 mt-0.5" />
-                  <div className="flex flex-col gap-0.5">
+                  <div className="flex flex-col gap-0.5 break-all">
                     <a
                       href={`mailto:${LEAPS_CONTACT.emailOfficial}`}
                       className="hover:text-[#6F1D24] transition-colors"
@@ -383,7 +391,7 @@ export const Layout: React.FC<LayoutProps> = ({
       </footer>
 
       {/* Fixed WhatsApp Icon-Only Green Circle + Scroll-to-Top Helper */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
         <AnimatePresence>
           {whatsappOpen && (
             <motion.div
@@ -452,7 +460,6 @@ export const Layout: React.FC<LayoutProps> = ({
             )}
           </AnimatePresence>
 
-          {/* Small Green Circle, White Official WhatsApp Icon ONLY — zero text */}
           <button
             type="button"
             onClick={() => setWhatsappOpen((prev) => !prev)}

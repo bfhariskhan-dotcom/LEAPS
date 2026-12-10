@@ -10,6 +10,9 @@
   --color-maroon-soft: #F7ECEE;
   --color-sage: #4F6A44;
   --color-sage-soft: #EFF4EC;
+  --color-skin: #E7D1BA;
+  --color-skin-soft: #F7EFE6;
+  --color-skin-deep: #C4976C;
   --color-gold: #B69148;
   --color-gold-soft: #F9F3E6;
   --color-ivory: #FAF8F5;
@@ -19,39 +22,41 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scrollbar-gutter: stable;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
   }
 
-  /* Custom Styled Scrollbar matching LEAPS Maroon & Ivory Theme */
+  /* Custom Styled Scrollbar matching LEAPS Maroon & Skin Theme */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #F2EDE6;
+    background: #F7EFE6;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #8B343B;
+    background: #6F1D24;
     border-radius: 9999px;
-    border: 2px solid #F2EDE6;
+    border: 2px solid #F7EFE6;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #6F1D24;
+    background: #54141A;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #8B343B #F2EDE6;
+    scrollbar-color: #6F1D24 #F7EFE6;
   }
 }
 

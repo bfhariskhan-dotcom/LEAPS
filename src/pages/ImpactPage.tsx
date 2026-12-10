@@ -16,9 +16,9 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({
   onSelectCauseAndDonate,
 }) => {
   return (
-    <div>
+    <div className="overflow-x-clip">
       {/* Header */}
-      <section className="bg-white border-b border-[#E5DFD5] py-14 lg:py-20">
+      <section className="bg-gradient-to-br from-[#F7EFE6] via-[#FAF8F5] to-[#EDF4EA] border-b border-[#E5DFD5] py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-xs uppercase tracking-widest font-semibold text-[#6F1D24] mb-3">

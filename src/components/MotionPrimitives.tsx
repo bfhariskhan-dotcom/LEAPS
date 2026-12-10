@@ -25,26 +25,39 @@ interface RevealProps {
   delay?: number;
   className?: string;
   y?: number;
+  direction?: 'up' | 'down' | 'left' | 'right';
 }
 
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
   className = '',
-  y = 18,
+  y = 22,
+  direction = 'up',
 }) => {
+  const initialOffset =
+    direction === 'left'
+      ? { x: -32, y: 0 }
+      : direction === 'right'
+      ? { x: 32, y: 0 }
+      : direction === 'down'
+      ? { x: 0, y: -y }
+      : { x: 0, y };
+
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, ...initialOffset }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.6, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}
     </motion.div>
   );
 };
+
+export const SlideIn: React.FC<RevealProps> = Reveal;
 
 export const StaggerContainer: React.FC<{
   children: React.ReactNode;
@@ -59,7 +72,7 @@ export const StaggerContainer: React.FC<{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.08,
+            staggerChildren: 0.09,
           },
         },
       }}
@@ -73,15 +86,26 @@ export const StaggerContainer: React.FC<{
 export const StaggerItem: React.FC<{
   children: React.ReactNode;
   className?: string;
-}> = ({ children, className = '' }) => {
+  direction?: 'up' | 'down' | 'left' | 'right';
+}> = ({ children, className = '', direction = 'up' }) => {
+  const hiddenOffset =
+    direction === 'left'
+      ? { x: -24, y: 0 }
+      : direction === 'right'
+      ? { x: 24, y: 0 }
+      : direction === 'down'
+      ? { x: 0, y: -18 }
+      : { x: 0, y: 18 };
+
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, ...hiddenOffset },
         visible: {
           opacity: 1,
+          x: 0,
           y: 0,
-          transition: { duration: 0.5, ease: EASE_OUT_EXPO },
+          transition: { duration: 0.55, ease: EASE_OUT_EXPO },
         },
       }}
       className={className}
