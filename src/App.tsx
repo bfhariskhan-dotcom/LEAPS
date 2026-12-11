@@ -8,9 +8,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Layout } from './components/Layout';
 import { PageRoute } from './data/leapsData';
 import { HomePage } from './pages/HomePage';
-import { ProgrammesPage } from './pages/ProgrammesPage';
+import { ServicesPage } from './pages/ServicesPage';
 import { AboutPage } from './pages/AboutPage';
-import { ImpactPage } from './pages/ImpactPage';
+import { InsightsPage } from './pages/InsightsPage';
 import { DonatePage } from './pages/DonatePage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage, TermsConditionsPage } from './pages/LegalPages';
@@ -18,66 +18,68 @@ import { EASE_OUT_EXPO } from './components/MotionPrimitives';
 
 const HASH_TO_PAGE: Record<string, PageRoute> = {
   '#home': 'home',
-  '#programmes': 'programmes',
   '#about': 'about',
-  '#impact': 'impact',
-  '#donate': 'donate',
+  '#services': 'services',
+  '#programmes': 'services',
+  '#insights': 'insights',
+  '#impact': 'insights',
   '#contact': 'contact',
+  '#donate': 'donate',
   '#privacy-policy': 'privacy',
   '#terms-and-conditions': 'terms',
 };
 
 const PAGE_TO_HASH: Record<PageRoute, string> = {
   home: '#home',
-  programmes: '#programmes',
   about: '#about',
-  impact: '#impact',
-  donate: '#donate',
+  services: '#services',
+  insights: '#insights',
   contact: '#contact',
+  donate: '#donate',
   privacy: '#privacy-policy',
   terms: '#terms-and-conditions',
 };
 
 const SEO_META: Record<PageRoute, { title: string; description: string }> = {
   home: {
-    title: 'LEAPS Pakistan – Education, Mentorship & Donations',
+    title: 'LEAPS Pakistan – Institutional Consulting, Compliance & Strategy',
     description:
-      'Support LEAPS (Learning Exchange & Partners Services) in Pakistan: girls scholarships, teacher coaching, autism child support, and WASH school projects.',
+      'We help institutions grow, comply, and deliver across Pakistan. Strategy, regulatory compliance, educator development, green schools, and safeguarding.',
   },
   about: {
-    title: 'About LEAPS – Vision, Mission & Leadership | Peshawar',
+    title: 'About LEAPS – Leadership, Values & Story | Peshawar',
     description:
-      'Learn about LEAPS (Learning Exchange & Partners Services), Founder Dr. Nasir Azam, Operations Manager Atal Rehman Sahibzada, and our core values.',
+      'Meet LEAPS (Learning Exchange & Partners Services) in Peshawar: Dr. Nasir Azam, Atal Rehman Sahibzada, our consulting directorates, and core values.',
   },
-  programmes: {
-    title: 'Programmes & Services – LEAPS Pakistan',
+  services: {
+    title: 'Consulting Services – LEAPS Pakistan',
     description:
-      'Explore private school collaboration, teacher development, executive coaching, and child psychology & autism support across Pakistan.',
+      'Explore LEAPS six consulting streams: Institutional Setup, Regulatory & PPP Compliance, Language Exchange, HR & Executive Coaching, Green Schools, and Safeguarding.',
   },
-  impact: {
-    title: 'Impact, Future Plans & Gallery – LEAPS Pakistan',
+  insights: {
+    title: 'Insights & Selected Work – LEAPS Pakistan',
     description:
-      'Discover LEAPS future initiatives for girls scholarships, autism child centre, field photography, testimonials, and frequently asked questions.',
-  },
-  donate: {
-    title: 'Donate Now – Support LEAPS Pakistan (IBAN, JazzCash, Easypaisa)',
-    description:
-      'Make a donation to LEAPS Pakistan via Bank Transfer (IBAN PK87KHYB0166003009121624), JazzCash, or Easypaisa to fund education and child care.',
+      'Read LEAPS case studies, HEC/regulatory policy briefings, field gallery, philanthropic endowments, and consulting FAQs.',
   },
   contact: {
-    title: 'Contact Us – LEAPS Secretariat, Hayatabad, Peshawar',
+    title: 'Contact & Book Consultation – LEAPS Peshawar',
     description:
-      'Partner with LEAPS Pakistan. Reach our Hayatabad, Peshawar office at info@leaps.edu.pk, Leapspakistan@gmail.com, 0324-9835152, or 0332-5521018.',
+      'Schedule a consultation with LEAPS Pakistan via WhatsApp (0324-9835152 / 0332-5521018), email (info@leaps.edu.pk), or visit Hayatabad, Peshawar.',
+  },
+  donate: {
+    title: 'Endowments & Donate – LEAPS Pakistan (IBAN, JazzCash, Easypaisa)',
+    description:
+      'Support girls scholarships, autism & CBT child care, and green schools via official LEAPS Bank Transfer (IBAN PK87KHYB0166003009121624), JazzCash, or Easypaisa.',
   },
   privacy: {
     title: 'Privacy Policy – LEAPS Pakistan',
     description:
-      'Read the institutional privacy and child safeguarding policy of Learning Exchange & Partners Services (LEAPS), Peshawar.',
+      'Read the institutional privacy, client confidentiality, and child safeguarding policy of LEAPS, Peshawar.',
   },
   terms: {
     title: 'Terms & Conditions – LEAPS Pakistan',
     description:
-      'Review the terms and conditions governing donations, pledges, and school partnerships with LEAPS Pakistan.',
+      'Review the terms and conditions governing consulting engagements, institutional partnerships, and endowment pledges with LEAPS Pakistan.',
   },
 };
 
@@ -86,7 +88,11 @@ export default function App() {
     const hash = window.location.hash;
     return HASH_TO_PAGE[hash] || 'home';
   });
+  const [selectedServiceId, setSelectedServiceId] = useState<string | undefined>(undefined);
   const [selectedCauseId, setSelectedCauseId] = useState<string | undefined>(undefined);
+  const [selectedContactService, setSelectedContactService] = useState<string | undefined>(
+    undefined
+  );
 
   useEffect(() => {
     const meta = SEO_META[currentPage];
@@ -136,6 +142,16 @@ export default function App() {
     }
   };
 
+  const handleSelectService = (serviceId: string) => {
+    setSelectedServiceId(serviceId);
+    navigate('services');
+  };
+
+  const handleBookService = (serviceTitle: string) => {
+    setSelectedContactService(serviceTitle);
+    navigate('contact');
+  };
+
   const handleSelectCauseAndDonate = (causeId: string) => {
     setSelectedCauseId(causeId);
     navigate('donate');
@@ -154,24 +170,27 @@ export default function App() {
           {currentPage === 'home' && (
             <HomePage
               onNavigate={navigate}
-              onSelectCauseAndDonate={handleSelectCauseAndDonate}
-            />
-          )}
-          {currentPage === 'programmes' && (
-            <ProgrammesPage
-              onNavigate={navigate}
-              onSelectCauseAndDonate={handleSelectCauseAndDonate}
+              onSelectService={handleSelectService}
             />
           )}
           {currentPage === 'about' && <AboutPage onNavigate={navigate} />}
-          {currentPage === 'impact' && (
-            <ImpactPage
+          {currentPage === 'services' && (
+            <ServicesPage
+              initialServiceId={selectedServiceId}
+              onNavigate={navigate}
+              onBookService={handleBookService}
+            />
+          )}
+          {currentPage === 'insights' && (
+            <InsightsPage
               onNavigate={navigate}
               onSelectCauseAndDonate={handleSelectCauseAndDonate}
             />
           )}
           {currentPage === 'donate' && <DonatePage initialCauseId={selectedCauseId} />}
-          {currentPage === 'contact' && <ContactPage />}
+          {currentPage === 'contact' && (
+            <ContactPage initialServiceTitle={selectedContactService} />
+          )}
           {currentPage === 'privacy' && <PrivacyPolicyPage onNavigate={navigate} />}
           {currentPage === 'terms' && <TermsConditionsPage onNavigate={navigate} />}
         </motion.div>

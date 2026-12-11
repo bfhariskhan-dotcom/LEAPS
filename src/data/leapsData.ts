@@ -1,10 +1,10 @@
 export type PageRoute =
   | 'home'
-  | 'programmes'
   | 'about'
-  | 'impact'
-  | 'donate'
+  | 'services'
+  | 'insights'
   | 'contact'
+  | 'donate'
   | 'privacy'
   | 'terms';
 
@@ -21,13 +21,39 @@ export interface DonationCause {
   accentColor: 'maroon' | 'sage' | 'gold';
 }
 
-export interface ProgrammaticSector {
+export interface ConsultingService {
   id: string;
+  index: string;
   label: string;
   title: string;
-  summary: string;
+  shortSummary: string;
+  problem: string;
+  approach: string;
+  deliverables: string[];
+  timeline: string;
   subAreas: { name: string; detail: string }[];
   image: { src: string; fallback: string; alt: string };
+}
+
+export interface CaseStudy {
+  id: string;
+  sector: string;
+  clientLabel: string;
+  problem: string;
+  action: string;
+  result: string;
+  metricHighlight: string;
+}
+
+export interface InsightArticle {
+  id: string;
+  category: string;
+  date: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  paragraphs: string[];
+  keyTakeaways: string[];
 }
 
 export const LEAPS_IMAGES = {
@@ -40,122 +66,122 @@ export const LEAPS_IMAGES = {
   intlLecture: {
     src: '/src/assets/images/intl_university_lecture_1796903777096.jpg',
     fallback: '/images/presentation.jpg',
-    alt: 'International adult students and scholars taking notes during a university lecture',
+    alt: 'Senior academic and institutional briefing in a university lecture hall',
   },
   intlExecutive: {
     src: '/src/assets/images/intl_executive_coaching_1796903776973.jpg',
     fallback: '/images/presentation.jpg',
-    alt: 'International education leaders and policy advisors collaborating at a conference table',
+    alt: 'Institutional leadership team reviewing strategy and compliance documents at a conference table',
   },
   intlGlobalExchange: {
     src: '/src/assets/images/intl_global_exchange_1796903777496.jpg',
     fallback: '/images/presentation.jpg',
-    alt: 'Diverse international educators in a modern library curriculum seminar',
+    alt: 'Educators and institutional advisors collaborating in an international policy seminar',
   },
-  // Founder Image (1 unique image)
+  // Founder / Why LEAPS Visual (1 unique image)
   intlDirectorKeynote: {
     src: '/src/assets/images/intl_director_keynote_1796903775981.jpg',
     fallback: '/images/founder.jpg',
-    alt: 'Dr. Nasir Azam delivering an international education keynote address',
+    alt: 'Dr. Nasir Azam leading an institutional keynote address',
   },
-  // 6 Core Service Stream Images (6 unique images)
+  // 6 Core Consulting Stream Images (6 unique images)
   focusedClassroom: {
     src: '/src/assets/images/focused_classroom_lesson_1796903312216.jpg',
     fallback: '/images/presentation.jpg',
-    alt: 'Students seated attentively at desks focused on their teacher at the chalkboard',
+    alt: 'Students seated attentively at desks focused on their teacher during classroom observation',
   },
   languageExchange: {
     src: '/src/assets/images/language_cultural_exchange_1796903315887.jpg',
     fallback: '/images/presentation.jpg',
-    alt: 'Educators and learners engaged in a cross-cultural reading seminar circle',
+    alt: 'Academic advisors and faculty engaged in a language and articulation seminar circle',
   },
   workplaceSkills: {
     src: '/src/assets/images/workplace_skills_training_1796903316026.jpg',
     fallback: '/images/workshop.jpg',
-    alt: 'Young adult learners engaged in workplace and digital skills training',
+    alt: 'Professionals and young leaders participating in an organisational skills workshop',
   },
   greenSchools: {
     src: '/src/assets/images/green_schools_climate_1796903314530.jpg',
     fallback: '/images/wash-project.jpg',
-    alt: 'Students and science teacher tending campus saplings and solar garden project',
+    alt: 'Faculty and students implementing green campus sustainability and climate projects',
   },
   researchPolicy: {
     src: '/src/assets/images/research_policy_ppp_1796903314234.jpg',
     fallback: '/images/presentation.jpg',
-    alt: 'Researchers, principals and policy advisors reviewing education policy reports',
+    alt: 'Policy advisors, principals and researchers reviewing regulatory compliance reports',
   },
   holisticHealth: {
     src: '/src/assets/images/holistic_health_safeguarding_1796903313165.jpg',
     fallback: '/images/wash-project.jpg',
-    alt: 'Health educator guiding students on nutrition, hygiene and child safeguarding',
+    alt: 'Health and safeguarding specialist conducting a structured school wellbeing briefing',
   },
-  // Our Team Images (2 unique images for the 2 leader cards)
+  // Our Team Images (2 unique images for the 2 lead principals)
   leadershipRoundtable: {
     src: '/src/assets/images/leadership_roundtable_1796733441099.jpg',
     fallback: '/images/presentation.jpg',
-    alt: 'Education directors and school principals in a strategic leadership roundtable',
+    alt: 'Executive consulting principals in a governance roundtable',
   },
   intlOperationsLead: {
     src: '/src/assets/images/intl_operations_lead_1796903776617.jpg',
     fallback: '/images/workshop.jpg',
-    alt: 'Operations leadership team coordinating school outreach and donor programmes',
+    alt: 'Operations management team coordinating client delivery and regulatory timelines',
   },
-  // Future Plans Images (3 unique images)
+  // Future Endowment / Philanthropic Initiatives (3 unique images)
   girlsScholarship: {
     src: '/src/assets/images/girls_scholarship_future_1796724150039.jpg',
     fallback: '/images/outdoor-activity.jpg',
-    alt: 'Young female secondary scholar carrying textbooks in a sunlit courtyard',
+    alt: 'Female secondary scholar carrying textbooks in a sunlit courtyard',
   },
   autismTherapy: {
     src: '/src/assets/images/child_autism_therapy_1796733441703.jpg',
     fallback: '/images/outdoor-activity.jpg',
-    alt: 'Educational psychologist supporting a child in a calm developmental therapy room',
+    alt: 'Child psychologist guiding developmental speech and CBT care',
   },
   youthCamp: {
     src: '/src/assets/images/youth_study_camp_1796733440337.jpg',
     fallback: '/images/outdoor-activity.jpg',
-    alt: 'Students learning outdoors in nature with a mentor on a field study excursion',
+    alt: 'Students engaged in an outdoor environmental education field workshop',
   },
-  // Work in Pictures Gallery Images (4 unique images — zero overlap with sections above!)
+  // Field Work Gallery Images (4 unique images — zero overlap with sections above)
   artsCulture: {
     src: '/src/assets/images/arts_culture_peace_1796733441123.jpg',
     fallback: '/images/outdoor-activity.jpg',
-    alt: 'Youth collaborating on a community heritage and arts mural',
+    alt: 'Community heritage and social cohesion initiative',
   },
   intlGreenCampus: {
     src: '/src/assets/images/intl_green_campus_1796903775587.jpg',
     fallback: '/images/wash-project.jpg',
-    alt: 'Eco-modern green campus courtyard with solar shading and diverse adult students',
+    alt: 'Modern eco-resilient campus architecture with shaded walkways',
   },
   teacherWorkshop: {
     src: '/src/assets/images/teacher_training_workshop_1796733439216.jpg',
     fallback: '/images/workshop.jpg',
-    alt: 'Teachers collaborating in an interactive professional development workshop',
+    alt: 'Educators collaborating during a structured faculty development session',
   },
   sustainableWash: {
     src: '/src/assets/images/sustainable_wash_water_1796733438628.jpg',
     fallback: '/images/wash-project.jpg',
-    alt: 'Clean school handwashing and WASH water stations in a green campus courtyard',
+    alt: 'Clean drinking water and WASH sanitation station on a partner school campus',
   },
 } as const;
 
 export const HERO_SLIDES = [
   {
-    id: 'intl-lecture',
-    tag: 'Global Learning & Educator Excellence',
-    caption: 'Higher education standards, teacher mastery and structured academic leadership',
-    image: LEAPS_IMAGES.intlLecture,
-  },
-  {
-    id: 'intl-policy',
-    tag: 'Research, Policy Advocacy & PPP',
-    caption: 'International dialogue uniting educators, policymakers and institutional partners',
+    id: 'intl-executive',
+    tag: 'Institutional Strategy & Compliance',
+    caption: 'Practical advisory turning regulatory complexity into operational readiness',
     image: LEAPS_IMAGES.intlExecutive,
   },
   {
+    id: 'intl-lecture',
+    tag: 'Campus Setup & Academic Governance',
+    caption: 'Helping schools, colleges, and healthcare institutes build lasting systems',
+    image: LEAPS_IMAGES.intlLecture,
+  },
+  {
     id: 'intl-exchange',
-    tag: 'Language & Cultural Exchange',
-    caption: 'Cross-cultural academic seminars, articulation coaching and global study pathways',
+    tag: 'Cross-Border Partnerships & Exchange',
+    caption: 'Connecting Pakistani institutions with international standards and benchmarks',
     image: LEAPS_IMAGES.intlGlobalExchange,
   },
 ];
@@ -165,16 +191,18 @@ export const LEAPS_CONTACT = {
   tagline: 'Small Leaps in Learning, Giant Leaps in Life',
   motto: 'Leap and the net will appear.',
   pillars: [
-    { word: 'Learn', note: 'Practical daily mastery' },
-    { word: 'Evolve', note: 'Shared school wisdom' },
-    { word: 'Achieve', note: 'Measurable student growth' },
-    { word: 'Perform', note: 'Confident educator practice' },
-    { word: 'Succeed', note: 'Lasting community change' },
+    { word: 'Learn', note: 'Diagnostic clarity' },
+    { word: 'Evolve', note: 'Systemic alignment' },
+    { word: 'Achieve', note: 'Compliance & setup' },
+    { word: 'Perform', note: 'Capable leadership' },
+    { word: 'Succeed', note: 'Measurable delivery' },
   ],
   address: '11/137/F1 Hayatabad, Peshawar, Pakistan',
   emailPrimary: 'Leapspakistan@gmail.com',
   emailOfficial: 'info@leaps.edu.pk',
   domain: 'leaps.edu.pk',
+  linkedinUrl: 'https://www.linkedin.com',
+  officeHours: 'Monday – Saturday · 9:00 AM – 5:30 PM PKT',
   leaders: [
     {
       name: 'Dr. Nasir Azam',
@@ -198,18 +226,385 @@ export const LEAPS_CONTACT = {
   },
 };
 
+export const TRUST_METRICS = [
+  { value: '15+', label: 'Years Advisory Experience' },
+  { value: '45+', label: 'Institutional Engagements' },
+  { value: '60+', label: 'Schools, Colleges & Partners' },
+  { value: '12+', label: 'Cities Across Pakistan' },
+];
+
+export const CLIENT_SECTORS = [
+  'Private Hospital & Nursing Groups (KP)',
+  'Higher Education & TNE Institutes',
+  'Multi-Campus School Networks',
+  'Provincial Public-Private Partnerships (PPP)',
+  'Green Campus & Safeguarding Consortia',
+];
+
+export const HOW_WE_WORK = [
+  {
+    step: '01',
+    title: 'Listen',
+    subtitle: 'Discovery Call',
+    detail:
+      'We meet leadership to clarify immediate bottlenecks, regulatory timelines, and institutional priorities.',
+  },
+  {
+    step: '02',
+    title: 'Diagnose',
+    subtitle: 'Audit & Gap Analysis',
+    detail:
+      'On-site inspection of governance, faculty, compliance files, finances, and campus systems against policy.',
+  },
+  {
+    step: '03',
+    title: 'Design',
+    subtitle: 'Roadmap & Proposal',
+    detail:
+      'A clear execution blueprint with milestones, SOPs, accountability owners, and transparent timelines.',
+  },
+  {
+    step: '04',
+    title: 'Deliver',
+    subtitle: 'Implementation & Follow-Up',
+    detail:
+      'Hands-on team training, regulatory submissions, and post-launch review until outcomes hold steady.',
+  },
+];
+
+export const CONSULTING_SERVICES: ConsultingService[] = [
+  {
+    id: 'school-educator-support',
+    index: '01',
+    label: 'School & Educator Support',
+    title: 'Education & Institutional Setup',
+    shortSummary:
+      'Turnkey school & college setup, academic governance, classroom evaluation, and faculty capability systems.',
+    problem:
+      'Institutions often expand campuses or launch new academic departments without standardized SOPs, classroom quality metrics, or trained middle leadership—causing uneven student outcomes and faculty attrition.',
+    approach:
+      'We audit classroom delivery, build tailored academic calendars and inspection rubrics, and run hands-on Coordination for Leadership and teacher coaching cohorts directly on campus.',
+    deliverables: [
+      'Complete Institutional Governance & Academic Quality Manual',
+      'On-site Classroom Observation & Teacher Appraisal Framework',
+      'Department Head & Principal Coaching Cohorts',
+      'Curriculum Mapping & Student Assessment Benchmarks',
+    ],
+    timeline: '6 – 12 Weeks · Campus Audit through Full Implementation',
+    subAreas: [
+      {
+        name: 'Institutional Setup & Governance',
+        detail: 'Campus launch checklists, academic policies, and board reporting structures.',
+      },
+      {
+        name: 'Teacher Training & Observation',
+        detail: 'In-classroom pedagogy diagnostics, lesson planning, and ongoing mentoring.',
+      },
+      {
+        name: 'Academic Evaluation Systems',
+        detail: 'Term-by-term quality audits across partner private and community campuses.',
+      },
+    ],
+    image: LEAPS_IMAGES.focusedClassroom,
+  },
+  {
+    id: 'research-policy-ppp',
+    index: '02',
+    label: 'Compliance, Research & PPP',
+    title: 'Compliance, Regulatory & PPP Advisory',
+    shortSummary:
+      'HEC/regulatory filings, accreditation readiness, applied policy research, and Public-Private Partnership structuring.',
+    problem:
+      'Medical colleges, private institutes, and education networks frequently face 6-to-12 month licensing delays due to incomplete regulatory dossiers, shifting HEC criteria, or unstructured PPP proposals.',
+    approach:
+      'Our policy and regulatory specialists perform an immediate compliance gap audit, compile inspection-ready documentation, and liaise across provincial and national accreditation frameworks.',
+    deliverables: [
+      'HEC / Regulatory Inspection & Accreditation Dossier',
+      'Applied Policy Brief & Institutional Feasibility Study',
+      'Public-Private Partnership (PPP) Agreement & Operating Model',
+      'Board Readiness Mock Inspection & Gap Closure',
+    ],
+    timeline: '4 – 8 Weeks · Rapid Compliance & Accreditation Track',
+    subAreas: [
+      {
+        name: 'Regulatory & Accreditation Readiness',
+        detail: 'Structured alignment with HEC, health council, and provincial education boards.',
+      },
+      {
+        name: 'Public-Private Partnerships (PPP)',
+        detail: 'Contract scoping, risk sharing, and operational governance for joint ventures.',
+      },
+      {
+        name: 'Applied Education & Policy Research',
+        detail: 'Baseline institutional studies, retention diagnostics, and board whitepapers.',
+      },
+    ],
+    image: LEAPS_IMAGES.researchPolicy,
+  },
+  {
+    id: 'language-cultural-exchange',
+    index: '03',
+    label: 'Language & Cultural Exchange',
+    title: 'Wise Articulation & Global Exchange',
+    shortSummary:
+      'Institutional English & academic communication training, cross-border study pathways, and TNE readiness.',
+    problem:
+      'Graduates and academic staff across capable institutions struggle with executive articulation, academic writing, and international partner readiness—limiting scholarships and foreign collaborations.',
+    approach:
+      'We deploy our signature Wise Coaching and Articulation curriculum alongside structured international exchange frameworks for faculty and senior learners.',
+    deliverables: [
+      'Faculty & Leadership Executive Communication Workshops',
+      'Student Academic Articulation & Writing Modules',
+      'International Partner MOU & Study-Abroad Advising Desk Setup',
+      'Cross-Campus Debate, Reading & Cultural Exchange Playbook',
+    ],
+    timeline: '4 – 10 Weeks · Modular Cohort Delivery',
+    subAreas: [
+      {
+        name: 'Wise Coaching & Articulation',
+        detail: 'Executive speaking, critical reasoning, and academic writing precision.',
+      },
+      {
+        name: 'Global Partnerships & Study Pathways',
+        detail: 'Structured guidance for international academic linkages and TNE cohorts.',
+      },
+      {
+        name: 'Inter-Campus Cultural Dialogues',
+        detail: 'Reading circles, peaceful cohesion forums, and heritage exchanges.',
+      },
+    ],
+    image: LEAPS_IMAGES.languageExchange,
+  },
+  {
+    id: 'workplace-skills-training',
+    index: '04',
+    label: 'Workplace & Organisational Dev.',
+    title: 'HR, Strategy & Executive Coaching',
+    shortSummary:
+      'Organisational restructuring, HR performance systems, ontological/executive coaching, and workforce readiness.',
+    problem:
+      'Growing schools, hospitals, and mid-sized enterprises outgrow informal management, leading to unclear job roles, slow decision-making, and burnt-out executives.',
+    approach:
+      'We align organisational charts with clear KPIs, train operational managers on practical workflows, and provide 1-on-1 ontological, transitional, and executive coaching for senior founders.',
+    deliverables: [
+      'Organisational Chart, Role Charters & Performance KPI Matrix',
+      'Workplace Communication & Digital Workflow Bootcamp',
+      '1-on-1 Executive & Transitional Coaching Sessions',
+      'Staff Onboarding & Retention Playbook',
+    ],
+    timeline: '4 – 8 Weeks · Diagnostic & Leadership Alignment',
+    subAreas: [
+      {
+        name: 'HR & Organisational Design',
+        detail: 'Role clarity, appraisal cycles, and operational accountability frameworks.',
+      },
+      {
+        name: 'Ontological & Executive Coaching',
+        detail: 'Confidential advisory for directors, principals, and healthcare leads.',
+      },
+      {
+        name: 'Workplace & Digital Readiness',
+        detail: 'Practical productivity systems and professional communication for staff.',
+      },
+    ],
+    image: LEAPS_IMAGES.workplaceSkills,
+  },
+  {
+    id: 'climate-green-schools',
+    index: '05',
+    label: 'Climate & Green Schools',
+    title: 'Climate Resilience, WASH & Green Systems',
+    shortSummary:
+      'Green campus retrofits, clean water & WASH infrastructure advisory, climate curriculum, and ESG readiness.',
+    problem:
+      'Campuses face rising heat stress, unsafe water/sanitation gaps, and growing donor mandates for environmental accountability without practical on-ground engineering or student systems.',
+    approach:
+      'We combine WASH infrastructure audits, campus tree-and-solar stewardship plans, and practical climate-literacy toolkits tailored for Pakistani schools and community facilities.',
+    deliverables: [
+      'Campus WASH & Clean Drinking Water Audit Report',
+      'Green School Operations & Waste-Reduction SOPs',
+      'Climate Education & Eco-Club Curriculum Kit',
+      'Donor-Ready ESG & Sustainability Impact Documentation',
+    ],
+    timeline: '4 – 12 Weeks · Audit, Setup & Verification',
+    subAreas: [
+      {
+        name: 'Clean Water & WASH Infrastructure',
+        detail: 'Safe drinking water stations, handwashing blocks, and hygiene routines.',
+      },
+      {
+        name: 'Green Campus Stewardship',
+        detail: 'Shade plantation, composting, solar awareness, and energy discipline.',
+      },
+      {
+        name: 'Climate Literacy & Field Camps',
+        detail: 'Structured environmental stewardship modules for youth cohorts.',
+      },
+    ],
+    image: LEAPS_IMAGES.greenSchools,
+  },
+  {
+    id: 'health-nutrition-safeguarding',
+    index: '06',
+    label: 'Health, Nutrition & Safeguarding',
+    title: 'Safeguarding, Child Psychology & Care',
+    shortSummary:
+      'Institutional child protection policies, nutrition frameworks, autism support systems, speech therapy, and CBT.',
+    problem:
+      'Many schools and care organisations lack formal child safeguarding protocols or neurodiverse support pathways, exposing learners to risk and institutions to reputational and regulatory failure.',
+    approach:
+      'Our child psychology and safeguarding specialists draft legally sound protection policies, train all staff on dignity-centered care, and set up specialist autism, speech therapy, and CBT referral desks.',
+    deliverables: [
+      'Board-Approved Child Safeguarding & Protection Policy',
+      'Staff Screening, Reporting & Campus Safety Training',
+      'Autism, Speech Therapy & CBT Support Protocol',
+      'School Nutrition & Preventive Health Guidelines',
+    ],
+    timeline: '3 – 6 Weeks · Policy Rollout & Staff Certification',
+    subAreas: [
+      {
+        name: 'Child Safeguarding Frameworks',
+        detail: 'Auditable protection policies, reporting channels, and parent workshops.',
+      },
+      {
+        name: 'Autism, Speech & CBT Care',
+        detail: 'Specialist developmental screening, behavioural guidance, and therapy setup.',
+      },
+      {
+        name: 'Holistic Health & Nutrition',
+        detail: 'Campus canteen nutrition standards and preventive student wellbeing.',
+      },
+    ],
+    image: LEAPS_IMAGES.holisticHealth,
+  },
+];
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'case-hospital-kp',
+    sector: 'Healthcare & Higher Education Compliance',
+    clientLabel: 'Private Hospital & Nursing Group, KP',
+    problem:
+      'Fragmented faculty records and unaligned curriculum files stalled regulatory licensing for over half a year.',
+    action:
+      'LEAPS conducted a rapid 10-day gap audit, rebuilt governance SOPs, coached department heads, and compiled an inspection-ready compliance dossier.',
+    result: 'Reduced institutional regulatory approval timeline from 6 months to 6 weeks.',
+    metricHighlight: '6 Months → 6 Weeks',
+  },
+  {
+    id: 'case-school-network',
+    sector: 'Multi-Campus School Turnaround',
+    clientLabel: 'Private School Network, Peshawar & Nowshera (14 Campuses)',
+    problem:
+      'Inconsistent teaching quality and 34% annual teacher turnover were eroding parent trust across branch campuses.',
+    action:
+      'Deployed standardized classroom observation rubrics, Wise Coaching workshops, and leadership alignment across all 14 campus principals.',
+    result: '92% faculty retention achieved with measurable classroom engagement gains in two terms.',
+    metricHighlight: '92% Faculty Retention',
+  },
+  {
+    id: 'case-ppp-green',
+    sector: 'Safeguarding, WASH & Green Schools',
+    clientLabel: 'Provincial PPP & Community School Consortium, KP (18 Schools)',
+    problem:
+      'Missing child protection protocols and unreliable water/sanitation facilities risked donor audit non-compliance and seasonal dropouts.',
+    action:
+      'Engineered WASH sanitation upgrades, trained 140+ staff on child safeguarding, and launched campus green stewardship committees.',
+    result: '100% safeguarding & WASH compliance verified with steady year-round student attendance.',
+    metricHighlight: '100% Audit Compliance',
+  },
+];
+
+export const WHY_LEAPS = [
+  {
+    index: '01',
+    title: 'Local Understanding + International Standards',
+    description:
+      'Deep fluency in KP and Pakistani regulatory bodies (HEC, provincial boards, PPP frameworks) paired with global university and executive coaching standards.',
+  },
+  {
+    index: '02',
+    title: 'Practical, Not Theoretical',
+    description:
+      'Zero generic slide decks. We walk classrooms, audit dossiers, write usable SOPs, and coach principals and teams on the floor.',
+  },
+  {
+    index: '03',
+    title: 'End-to-End Support',
+    description:
+      'From day-one gap diagnosis and regulatory submissions through staff training and post-launch follow-up, one senior team stays accountable.',
+  },
+];
+
+export const INSIGHTS_ARTICLES: InsightArticle[] = [
+  {
+    id: 'hec-tne-policy-guide',
+    category: 'Compliance & Regulatory',
+    date: 'Updated 2026',
+    readTime: '4 min read',
+    title: 'HEC TNE & Institutional Compliance: What Institutes Must Prepare First',
+    excerpt:
+      'How private colleges, hospital academies, and transnational partners can prevent months of licensing delays before submitting files.',
+    paragraphs: [
+      'Across Khyber Pakhtunkhwa and wider Pakistan, capable institutes often lose months—sometimes an entire academic intake—not because their faculty lack competence, but because governance records, faculty qualification matrices, and physical facility audits do not mirror HEC and regulatory inspection rubrics.',
+      'Before filing for degree-awarding partnerships, Transnational Education (TNE) recognition, or allied health approvals, leadership should run an internal mock inspection. Verified lab ratios, board-minute trails, safeguarding policies, and standardized course files eliminate 80% of regulatory queries on first review.',
+    ],
+    keyTakeaways: [
+      'Run a pre-submission documentation & campus ratio audit at least 8 weeks prior to inspection.',
+      'Align faculty contracts, CPD logs, and curriculum handbooks under one centralized governance binder.',
+      'Prepare a clear, auditable quality assurance (QEC) feedback cycle rather than ad-hoc templates.',
+    ],
+  },
+  {
+    id: 'ppp-execution-kp',
+    category: 'Research, Policy & PPP',
+    date: 'Policy Brief',
+    readTime: '5 min read',
+    title: 'Making Public-Private Partnerships (PPP) Work on the Ground in KP',
+    excerpt:
+      'Lessons from turning provincial education and service-delivery MOUs into measurable campus-level performance.',
+    paragraphs: [
+      'Public-Private Partnerships fail most often in the gap between signing an MOU and managing daily campus operations. Without clear KPIs, shared risk charters, and local principal empowerment, partnerships revert to bureaucratic friction.',
+      'Successful PPP models pair local private operational agility with transparent third-party monitoring—focusing on teacher attendance, student retention, WASH maintenance, and predictable reporting rhythms.',
+    ],
+    keyTakeaways: [
+      'Define measurable quarterly outcome indicators before campus handover.',
+      'Invest early in on-site headteacher leadership coaching rather than distant administrative memos.',
+      'Build community and parent engagement committees into the formal governance loop.',
+    ],
+  },
+  {
+    id: 'green-schools-safeguarding',
+    category: 'Sustainability & Safeguarding',
+    date: 'Advisory Note',
+    readTime: '4 min read',
+    title: 'Green Schools, WASH & Safeguarding: Modern Standards for Institutions',
+    excerpt:
+      'Why climate resilience, clean water infrastructure, and formal child protection protocols are now non-negotiable for credible institutions.',
+    paragraphs: [
+      'Parents, regulators, and international donors increasingly evaluate schools and youth institutes not only on exam scores, but on whether campuses are physically safe, climate-resilient, and psychologically supportive.',
+      'Integrating child safeguarding protocols, clean drinking water and WASH stations, and neurodiverse support pathways (such as speech therapy and CBT access) strengthens institutional trust while protecting every learner.',
+    ],
+    keyTakeaways: [
+      'Every institution needs a signed, staff-trained Child Safeguarding Policy with clear reporting lines.',
+      'Routine WASH inspections and shaded green campus planning directly protect summer attendance.',
+      'Early developmental and behavioural referrals reduce student dropout and support families.',
+    ],
+  },
+];
+
 export const OUR_TEAM = [
   {
     name: 'Dr. Nasir Azam',
     role: 'Founding & Managing Director',
-    portfolio: 'Research, Policy Advocacy & PPP · Leadership Coaching & Partnerships',
+    bio: 'Leads institutional strategy, HEC/regulatory policy advisory, executive coaching, and cross-sector partnerships across Pakistan.',
     contact: '0324-9835152',
     image: LEAPS_IMAGES.leadershipRoundtable,
   },
   {
     name: 'Atal Rehman Sahibzada',
     role: 'Operations Manager',
-    portfolio: 'School & Educator Support · Operations, Outreach & Donor Coordination',
+    bio: 'Directs multi-campus implementation, client delivery timelines, donor endowments, and field team coordination from Peshawar.',
     contact: '0332-5521018',
     image: LEAPS_IMAGES.intlOperationsLead,
   },
@@ -219,22 +614,22 @@ export const DIRECTORATES = [
   {
     index: '01',
     title: 'Education, Language & Coaching',
-    detail: 'School & Educator Support, Language & Cultural Exchange, and Executive Coaching',
+    detail: 'School & Educator Support, Wise Articulation, and Executive Leadership Coaching',
   },
   {
     index: '02',
-    title: 'Skills, Research & PPP',
-    detail: 'Workplace & Skills Training, Applied Research, Policy Advocacy & Public-Private Partnerships',
+    title: 'Compliance, Research & PPP',
+    detail: 'Regulatory Audits, Policy Advocacy, Strategy & Public-Private Partnerships',
   },
   {
     index: '03',
     title: 'Climate & Green Schools',
-    detail: 'Climate Change Education, Campus Greening, Clean Water & WASH Infrastructure',
+    detail: 'Climate Literacy, Campus Greening, Clean Water & WASH Infrastructure',
   },
   {
     index: '04',
     title: 'Health, Nutrition & Safeguarding',
-    detail: 'Child Safeguarding, Nutrition Education, Autism Support, Speech Therapy & CBT',
+    detail: 'Child Protection Frameworks, Autism Support, Speech Therapy & CBT',
   },
 ];
 
@@ -242,226 +637,64 @@ export const NAME_MEANINGS = [
   {
     term: 'Learning',
     detail:
-      'Practical, ongoing development for students, teachers and school leaders grounded in real classroom needs.',
+      'Practical capability building for executives, teachers, and students grounded in real operational needs.',
   },
   {
     term: 'Exchange',
     detail:
-      'Sharing experience, languages, culture and good practice openly across schools and communities.',
+      'Cross-institutional benchmarks, language articulation, and shared best practice across regions.',
   },
   {
     term: 'Partners Services',
     detail:
-      'Building lasting public-private partnerships with schools, educators, families and institutions.',
+      'End-to-end advisory and delivery alongside schools, hospital groups, NGOs, and public agencies.',
   },
 ];
 
 export const CORE_VALUES = [
   {
     index: '01',
-    title: 'Education as an Agent of Change',
+    title: 'Trust & Verifiable Results',
     description:
-      'Quality learning builds dignity, confidence and opportunity across generations.',
+      'Measurable institutional outcomes over vague consulting theory.',
   },
   {
     index: '02',
     title: 'Inclusion & Child Safeguarding',
     description:
-      'Protecting safety, health, girls’ access and neurodiverse learners everywhere.',
+      'Protecting safety, girls’ access, and neurodiverse learners across every campus.',
   },
   {
     index: '03',
-    title: 'Evidence, Policy & Green Stewardship',
+    title: 'Regulatory & Policy Rigor',
     description:
-      'Linking classroom practice with research, policy advocacy and climate responsibility.',
+      'Evidence-led compliance bridging local realities with international standards.',
   },
   {
     index: '04',
     title: 'Dignity, Mentorship & Care',
     description:
-      'Respect, psychological wellbeing and steady long-term mentorship.',
+      'Respectful, long-term partnership with leaders, faculty, and families.',
   },
 ];
-
-export const PROGRAMMATIC_SECTORS: ProgrammaticSector[] = [
-  {
-    id: 'school-educator-support',
-    label: 'School & Educator Support',
-    title: 'School & Educator Support',
-    summary:
-      'Strengthening private and community schools through classroom-focused teacher development, curriculum guidance, school evaluation and leadership coaching.',
-    subAreas: [
-      {
-        name: 'Private School Collaboration',
-        detail: 'Cross-school networks, outreach and shared academic standards across Pakistan.',
-      },
-      {
-        name: 'Teacher Training & Observation',
-        detail: 'Practical classroom pedagogy, Coordination for Leadership and Wise Coaching.',
-      },
-      {
-        name: 'School Improvement & Evaluation',
-        detail: 'Curriculum planning, institutional capacity building and faculty mentoring.',
-      },
-    ],
-    image: LEAPS_IMAGES.focusedClassroom,
-  },
-  {
-    id: 'language-cultural-exchange',
-    label: 'Language & Cultural Exchange',
-    title: 'Language & Cultural Exchange',
-    summary:
-      'Building articulation, multilingual fluency, cultural understanding and student exchange pathways connecting campuses across regions and abroad.',
-    subAreas: [
-      {
-        name: 'Wise Coaching & Articulation',
-        detail: 'Structured speaking, academic writing and critical expression for learners and faculty.',
-      },
-      {
-        name: 'Student Exchanges & Study Tours',
-        detail: 'Inter-school cultural dialogues, heritage learning and foreign study advising.',
-      },
-      {
-        name: 'Arts, Literature & Peace Forums',
-        detail: 'Reading circles, community storytelling and peaceful social cohesion.',
-      },
-    ],
-    image: LEAPS_IMAGES.languageExchange,
-  },
-  {
-    id: 'workplace-skills-training',
-    label: 'Workplace & Skills Training',
-    title: 'Workplace & Skills Training',
-    summary:
-      'Equipping youth, educators and professionals with career readiness, digital literacy, executive coaching and accredited short certifications.',
-    subAreas: [
-      {
-        name: 'Vocational & Digital Readiness',
-        detail: 'Practical workplace workflows, communication skills and applied technology.',
-      },
-      {
-        name: 'Ontological & Executive Coaching',
-        detail: 'Transitional life coaching and executive mentorship for institutional leaders.',
-      },
-      {
-        name: 'Accredited Short Courses',
-        detail: 'Targeted professional certifications and career counselling for young people.',
-      },
-    ],
-    image: LEAPS_IMAGES.workplaceSkills,
-  },
-  {
-    id: 'climate-green-schools',
-    label: 'Climate & Green Schools',
-    title: 'Climate Change, Education and Green Schools',
-    summary:
-      'Embedding climate literacy, campus sustainability, rainwater stewardship, tree plantation and clean WASH infrastructure across partner schools.',
-    subAreas: [
-      {
-        name: 'Green School Campuses',
-        detail: 'Campus gardening, composting, waste reduction and solar/energy awareness.',
-      },
-      {
-        name: 'Climate Education & Nature Camps',
-        detail: 'Student-led environmental stewardship, eco-clubs and outdoor field learning.',
-      },
-      {
-        name: 'Water Conservation & WASH',
-        detail: 'Clean water access, handwashing infrastructure and climate-resilient facilities.',
-      },
-    ],
-    image: LEAPS_IMAGES.greenSchools,
-  },
-  {
-    id: 'research-policy-ppp',
-    label: 'Research, Policy Advocacy & PPP',
-    title: 'Research, Policy Advocacy & PPP',
-    summary:
-      'Bridging classroom realities and systemic reform through applied educational research, policy dialogue and Public-Private Partnerships (PPP).',
-    subAreas: [
-      {
-        name: 'Applied Education Research',
-        detail: 'Data-driven studies on girls’ retention, teacher quality and learning outcomes.',
-      },
-      {
-        name: 'Policy Advocacy Briefs',
-        detail: 'Constructive policy recommendations shared with provincial and local stakeholders.',
-      },
-      {
-        name: 'Public-Private Partnerships (PPP)',
-        detail: 'Collaborative models uniting private schools, communities and public institutions.',
-      },
-    ],
-    image: LEAPS_IMAGES.researchPolicy,
-  },
-  {
-    id: 'health-nutrition-safeguarding',
-    label: 'Health, Nutrition & Safeguarding',
-    title: 'Holistic Health, Nutrition & Safeguarding',
-    summary:
-      'Caring for the whole child through child safeguarding standards, nutrition awareness, WASH hygiene, autism support, speech therapy and CBT.',
-    subAreas: [
-      {
-        name: 'Child Safeguarding & Protection',
-        detail: 'Safe school protocols, dignity-centered policies and parent safeguarding workshops.',
-      },
-      {
-        name: 'Holistic Health & Nutrition',
-        detail: 'Student nutrition awareness, preventive hygiene and safe sanitation practices.',
-      },
-      {
-        name: 'Autism, Speech & CBT Support',
-        detail: 'Dedicated developmental care, behavioural therapy and mental wellbeing guidance.',
-      },
-    ],
-    image: LEAPS_IMAGES.holisticHealth,
-  },
-];
-
-export const PROGRAMMES = PROGRAMMATIC_SECTORS.map((sector, index) => ({
-  id: sector.id,
-  index: `0${index + 1}`,
-  category: 'Core Service Stream',
-  title: sector.title,
-  summary: sector.summary,
-  outcomes: sector.subAreas.map((sub) => `${sub.name} — ${sub.detail}`),
-  image: sector.image,
-}));
-
-export const SERVICE_AREAS = {
-  educationAndLeadership: [
-    'School & Educator Support and classroom observation',
-    'Language & Cultural Exchange and Wise Articulation',
-    'Workplace & Skills Training and executive coaching',
-    'Research, Policy Advocacy & Public-Private Partnerships (PPP)',
-    'School development, evaluation and institutional capacity building',
-  ],
-  learnersAndCommunities: [
-    'Climate Change, Education and Green Schools initiatives',
-    'Holistic Health, Nutrition & Child Safeguarding programmes',
-    'Autism support, speech therapy, CBT and wellbeing care',
-    'Girls’ post-secondary scholarships and career counselling',
-    'WASH clean water, sanitation and parent workshops',
-  ],
-};
 
 export const FUTURE_PLANS = [
   {
     id: 'girls-scholarships',
     causeId: 'girls-scholarship',
-    timeline: 'Planned Endowment · Launching Next Year',
+    timeline: 'Philanthropic Endowment · Launching Next Year',
     title: 'Scholarships for Girls',
     description:
-      'A family-funded endowment helping deserving girls continue education after secondary school.',
+      'A dedicated endowment helping deserving girls continue secondary and post-secondary education.',
     image: LEAPS_IMAGES.girlsScholarship,
   },
   {
     id: 'autism-centre',
     causeId: 'autism-centre',
-    timeline: 'In Development · Peshawar',
-    title: 'Centre for Children',
+    timeline: 'Specialist Care Initiative · Peshawar',
+    title: 'Centre for Children with Autism',
     description:
-      'A dedicated centre for children with autism offering speech therapy, behavioural therapy and CBT.',
+      'Offering developmental assessment, speech therapy, behavioural therapy, and CBT in a dedicated space.',
     image: LEAPS_IMAGES.autismTherapy,
   },
   {
@@ -470,7 +703,7 @@ export const FUTURE_PLANS = [
     timeline: 'Nationwide Expansion · Pakistan',
     title: 'Youth & Green Schools Outreach',
     description:
-      'Scaling Climate Change Education, Youth Camps and Public-Private Partnerships nationwide.',
+      'Scaling climate education, WASH facilities, and public-private school collaborations across KP and Pakistan.',
     image: LEAPS_IMAGES.youthCamp,
   },
 ];
@@ -478,27 +711,82 @@ export const FUTURE_PLANS = [
 export const WORK_GALLERY = [
   {
     id: 'arts-culture',
-    caption: 'Youth arts, culture & social cohesion project',
+    caption: 'Youth arts, culture & social cohesion workshop',
     context: 'Language & Cultural Exchange · Partner Campus',
     image: LEAPS_IMAGES.artsCulture,
   },
   {
     id: 'green-campus',
-    caption: 'Sustainable green campus & solar architecture',
+    caption: 'Sustainable green campus & climate-resilient design',
     context: 'Climate Change, Education & Green Schools',
     image: LEAPS_IMAGES.intlGreenCampus,
   },
   {
     id: 'teacher-workshop',
-    caption: 'Interactive teacher training & faculty workshop',
+    caption: 'Interactive faculty training & leadership seminar',
     context: 'School & Educator Support · Peshawar',
     image: LEAPS_IMAGES.teacherWorkshop,
   },
   {
     id: 'wash-station',
-    caption: 'Clean water & campus WASH hygiene facilities',
+    caption: 'Clean drinking water & WASH sanitation station',
     context: 'Holistic Health, Nutrition & Safeguarding',
     image: LEAPS_IMAGES.sustainableWash,
+  },
+];
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      'LEAPS restructured our regulatory files and coached department heads, cutting our institutional approval timeline from six months to six weeks.',
+    name: 'Dr. Salman Khalid',
+    role: 'Director of Medical Education',
+    organisation: 'Private Hospital & Nursing Group, KP',
+    focus: 'Compliance & Institutional Setup',
+  },
+  {
+    quote:
+      'After two terms of on-site classroom observation and Wise Coaching, faculty retention rose to 92% and lesson clarity transformed across 14 campuses.',
+    name: 'Tariq Mahmood Afridi',
+    role: 'Principal',
+    organisation: 'Al-Fajar Model School Network, Peshawar',
+    focus: 'School & Educator Support',
+  },
+  {
+    quote:
+      'Their child safeguarding policies, WASH upgrades, and developmental CBT framework gave our schools auditable compliance and peace of mind.',
+    name: 'Shazia Bibi',
+    role: 'Senior Academic Coordinator',
+    organisation: 'Frontier Scholars Consortium, Nowshera',
+    focus: 'Safeguarding & Green Schools',
+  },
+];
+
+export const FAQS = [
+  {
+    question: 'What types of organisations does LEAPS consult for?',
+    answer:
+      'LEAPS advises private and community school networks, higher education and TNE institutes, private hospital and nursing colleges, NGOs, and Public-Private Partnership (PPP) consortia across Khyber Pakhtunkhwa and Pakistan.',
+  },
+  {
+    question: 'How does a consulting engagement begin?',
+    answer:
+      'Every engagement starts with a discovery call (Listen), followed by an on-site audit or gap analysis (Diagnose), a clear milestone proposal (Design), and hands-on team implementation with follow-up (Deliver).',
+  },
+  {
+    question: 'What are the six core service streams LEAPS delivers?',
+    answer:
+      'Our practice integrates six streams: (1) School & Educator Support, (2) Compliance, Research & PPP, (3) Language & Cultural Exchange, (4) Workplace & Organisational Development, (5) Climate Change, Education & Green Schools, and (6) Holistic Health, Nutrition & Safeguarding.',
+  },
+  {
+    question: 'Can donors and partner families also support LEAPS community endowments?',
+    answer:
+      'Yes. Alongside our consulting advisory, LEAPS stewards targeted philanthropic initiatives for girls’ scholarships, green school WASH facilities, and autism/CBT child support via verified Bank Transfer (IBAN PK87KHYB0166003009121624), JazzCash, and Easypaisa.',
+  },
+  {
+    question: 'How quickly can we schedule a consultation with Dr. Nasir Azam or Atal Rehman Sahibzada?',
+    answer:
+      'You can book directly via WhatsApp (0324-9835152 / 0332-5521018) or submit our Contact form to receive a response within one business day.',
   },
 ];
 
@@ -561,74 +849,11 @@ export const DONATION_CAUSES: DonationCause[] = [
     shortTitle: 'Where Most Needed',
     subtitle: 'Flexible support across all six LEAPS service streams',
     description:
-      'Allows our leadership team in Peshawar to allocate resources across all six educational and community streams.',
+      'Allows our leadership team in Peshawar to allocate resources across educational and community priorities.',
     suggestedAmountsPKR: [3000, 10000, 25000, 50000],
     suggestedAmountsUSD: [15, 35, 90, 180],
     impactPerUnitPKR: 10000,
     impactUnitLabel: 'supports community outreach workshops for 25 students and parents',
     accentColor: 'maroon',
-  },
-];
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      'Before partnering with LEAPS, our faculty worked in isolation with very little practical feedback. After two terms of on-site coaching and cross-school exchanges, classroom focus and student participation improved noticeably across every grade.',
-    name: 'Tariq Mahmood Afridi',
-    role: 'Principal',
-    organisation: 'Al-Fajar Model School, Peshawar',
-    focus: 'School & Educator Support',
-  },
-  {
-    quote:
-      'Dr. Nasir Azam’s Wise Coaching and Articulation workshops changed how I guide both my staff and senior students. Instead of relying on rote lectures, our teachers now lead focused discussions where every learner engages thoughtfully.',
-    name: 'Shazia Bibi',
-    role: 'Senior Academic Coordinator',
-    organisation: 'Frontier Scholars Academy, Nowshera',
-    focus: 'Language & Cultural Exchange',
-  },
-  {
-    quote:
-      'Finding empathetic, structured speech and behavioural guidance for our son felt overwhelming until we connected with LEAPS. Their safeguarding ethos, CBT techniques and parent workshops brought calm and steady progress into our home.',
-    name: 'Kamran & Sadia Yousafzai',
-    role: 'Parents of a Primary Learner',
-    organisation: 'Hayatabad Community Cohort, Peshawar',
-    focus: 'Holistic Health, Nutrition & Safeguarding',
-  },
-  {
-    quote:
-      'Integrating Green Schools and WASH hygiene habits transformed our campus environment. Students actively care for campus trees and clean water stations, and seasonal attendance has stayed remarkably steady.',
-    name: 'Farooq Shah',
-    role: 'School Administrator',
-    organisation: 'Khyber Progressive Campus, Mardan',
-    focus: 'Climate Change, Education & Green Schools',
-  },
-];
-
-export const FAQS = [
-  {
-    question: 'What are the six core service streams of LEAPS?',
-    answer:
-      'LEAPS operates across six integrated streams: (1) School & Educator Support, (2) Language & Cultural Exchange, (3) Workplace & Skills Training, (4) Climate Change, Education and Green Schools, (5) Research, Policy Advocacy & PPP, and (6) Holistic Health, Nutrition & Safeguarding.',
-  },
-  {
-    question: 'How does LEAPS use donations and how can I contribute from Pakistan or abroad?',
-    answer:
-      'Every contribution directly supports girls’ post-secondary scholarships, green schools & WASH facilities, holistic health/autism support, and educator/skills training. Transfer directly via our official bank account (Account 3009121624, IBAN PK87KHYB0166003009121624), JazzCash, or Easypaisa on the Donate page.',
-  },
-  {
-    question: 'Can my school partner with LEAPS for teacher training, Green Schools, or PPP initiatives?',
-    answer:
-      'Yes. We collaborate with private and community schools as well as public-private partners across Pakistan on teacher development, green campus projects, safeguarding frameworks, and applied educational research.',
-  },
-  {
-    question: 'What services are included under Holistic Health, Nutrition & Safeguarding?',
-    answer:
-      'This stream covers child safeguarding protocols, school nutrition and hygiene awareness, WASH sanitation, and specialized child psychology care including speech therapy, behavioural therapy, and CBT for children with autism.',
-  },
-  {
-    question: 'Who leads LEAPS and how is accountability maintained?',
-    answer:
-      'LEAPS is led by Founding & Managing Director Dr. Nasir Azam (0324-9835152) alongside Operations Manager Atal Rehman Sahibzada (0332-5521018) from 11/137/F1 Hayatabad, Peshawar.',
   },
 ];

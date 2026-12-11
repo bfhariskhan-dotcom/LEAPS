@@ -3,12 +3,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   Menu,
   X,
+  CalendarCheck,
   HeartHandshake,
   Phone,
   Mail,
   MapPin,
   ArrowUp,
   ExternalLink,
+  Linkedin,
 } from 'lucide-react';
 import { LEAPS_CONTACT, LEAPS_IMAGES, PageRoute } from '../data/leapsData';
 import { SmartImage } from './SmartImage';
@@ -23,9 +25,9 @@ interface LayoutProps {
 
 const NAV_ITEMS: { label: string; route: PageRoute }[] = [
   { label: 'Home', route: 'home' },
-  { label: 'About', route: 'about' },
-  { label: 'Programmes', route: 'programmes' },
-  { label: 'Impact', route: 'impact' },
+  { label: 'About LEAPS', route: 'about' },
+  { label: 'Services', route: 'services' },
+  { label: 'Insights & Work', route: 'insights' },
   { label: 'Contact', route: 'contact' },
 ];
 
@@ -75,9 +77,9 @@ export const Layout: React.FC<LayoutProps> = ({
       <ScrollProgressBar />
       <CursorGlow />
 
-      {/* Top Navigation Bar:
-          Mobile (<md): ONLY Logo on left + 3-line Menu button on right; Donate Now inside mobile drawer.
-          Desktop (>=md): Strict 3-zone bar (Logo — 5 links — Donate Now CTA). */}
+      {/* Top Navigation Bar — 5 Links Only, Zero Dropdowns:
+          Mobile (<md): ONLY Logo on left + 3-line Menu button on right.
+          Desktop (>=md): Logo — 5 clean links — Book a Consultation CTA. */}
       <header
         className={`sticky top-0 z-40 transition-colors duration-200 border-b w-full ${
           scrolled
@@ -86,7 +88,7 @@ export const Layout: React.FC<LayoutProps> = ({
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4 md:gap-8">
-          {/* Zone 1: Logo Image Only — No text or heading beside the logo */}
+          {/* Zone 1: Logo Image Only — Zero adjacent text or heading */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
@@ -103,7 +105,7 @@ export const Layout: React.FC<LayoutProps> = ({
             />
           </button>
 
-          {/* Zone 2: Desktop Single-Line Navigation Links */}
+          {/* Zone 2: Desktop Single-Line Navigation (5 Links Only) */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-6 lg:gap-8"
@@ -134,15 +136,15 @@ export const Layout: React.FC<LayoutProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Desktop Donate CTA + Mobile 3-Line Menu Button Only */}
+          {/* Zone 3: Desktop Primary Action + Mobile 3-Line Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => handleNavClick('donate')}
+              onClick={() => handleNavClick('contact')}
               className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1D24]"
             >
-              <HeartHandshake className="w-4 h-4 shrink-0" />
-              <span>Donate Now</span>
+              <CalendarCheck className="w-4 h-4 shrink-0" />
+              <span>Book a Consultation</span>
             </button>
 
             <button
@@ -157,7 +159,7 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
         </div>
 
-        {/* Mobile Drawer containing Nav Links + Donate Now CTA */}
+        {/* Mobile Drawer containing 5 Nav Links + Consultation & Endowment actions */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -182,14 +184,22 @@ export const Layout: React.FC<LayoutProps> = ({
                     {item.label}
                   </button>
                 ))}
-                <div className="pt-3 mt-2 border-t border-[#E5DFD5]">
+                <div className="pt-3 mt-2 border-t border-[#E5DFD5] space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('contact')}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-base font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] rounded-xl transition-colors cursor-pointer"
+                  >
+                    <CalendarCheck className="w-5 h-5 shrink-0" />
+                    <span>Book a Consultation</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleNavClick('donate')}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-base font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] rounded-xl transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#4F6A44] bg-[#EFF4EC] hover:bg-[#E1ECE0] rounded-xl transition-colors cursor-pointer"
                   >
-                    <HeartHandshake className="w-5 h-5 shrink-0" />
-                    <span>Donate Now</span>
+                    <HeartHandshake className="w-4 h-4 shrink-0" />
+                    <span>Support &amp; Donate (Endowments)</span>
                   </button>
                 </div>
               </nav>
@@ -201,7 +211,7 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Main Content */}
       <main className="flex-1 relative z-10 w-full overflow-x-clip">{children}</main>
 
-      {/* Light-Theme Institutional Footer: Logo Image ONLY in brand column — NO text or heading beside the logo */}
+      {/* Light-Theme Institutional Footer: Logo Image ONLY in brand column */}
       <footer className="bg-white text-[#1C1917] border-t border-[#E5DFD5] relative z-10 w-full overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
@@ -222,7 +232,7 @@ export const Layout: React.FC<LayoutProps> = ({
               </button>
 
               <p className="text-sm sm:text-[15px] text-[#44403C] leading-relaxed max-w-sm">
-                Small Leaps in Learning, Giant Leaps in Life. Practical school collaboration, teacher mentoring and child support across Pakistan.
+                Advisory and implementation partner helping schools, colleges, hospital groups, and development programmes grow, comply, and deliver across Pakistan.
               </p>
 
               <p className="text-sm italic text-[#6F1D24] font-display">
@@ -232,7 +242,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
             <div className="lg:col-span-2 space-y-4">
               <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#6F1D24]">
-                Pages
+                Quick Links
               </h3>
               <ul className="space-y-2.5 text-sm text-[#44403C]">
                 {NAV_ITEMS.map((item) => (
@@ -250,9 +260,9 @@ export const Layout: React.FC<LayoutProps> = ({
                   <button
                     type="button"
                     onClick={() => handleNavClick('donate')}
-                    className="font-semibold text-[#6F1D24] hover:text-[#54141A] transition-colors cursor-pointer"
+                    className="font-semibold text-[#4F6A44] hover:text-[#3A5031] transition-colors cursor-pointer"
                   >
-                    Donate
+                    Endowments &amp; Donate
                   </button>
                 </li>
               </ul>
@@ -260,34 +270,34 @@ export const Layout: React.FC<LayoutProps> = ({
 
             <div className="lg:col-span-3 space-y-4">
               <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#6F1D24]">
-                Community &amp; Legal
+                Work &amp; Governance
               </h3>
               <ul className="space-y-2.5 text-sm text-[#44403C]">
                 <li>
                   <button
                     type="button"
-                    onClick={() => handleNavClick('impact', 'testimonials')}
+                    onClick={() => handleNavClick('insights', 'case-studies')}
                     className="hover:text-[#6F1D24] transition-colors cursor-pointer"
                   >
-                    Testimonials
+                    Selected Case Studies
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => handleNavClick('impact', 'faqs')}
+                    onClick={() => handleNavClick('insights', 'articles')}
                     className="hover:text-[#6F1D24] transition-colors cursor-pointer"
                   >
-                    FAQs
+                    Policy &amp; Advisory Insights
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => handleNavClick('impact', 'gallery')}
+                    onClick={() => handleNavClick('insights', 'faqs')}
                     className="hover:text-[#6F1D24] transition-colors cursor-pointer"
                   >
-                    Our Work in Pictures
+                    Consulting FAQs
                   </button>
                 </li>
                 <li>
@@ -360,6 +370,18 @@ export const Layout: React.FC<LayoutProps> = ({
                     </span>
                   </div>
                 </div>
+                <div className="pt-1">
+                  <a
+                    href={LEAPS_CONTACT.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#4F6A44] hover:text-[#6F1D24] transition-colors"
+                  >
+                    <Linkedin className="w-4 h-4 shrink-0" />
+                    <span>LEAPS on LinkedIn</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -403,8 +425,8 @@ export const Layout: React.FC<LayoutProps> = ({
             >
               <div className="bg-[#25D366] text-white px-4 py-3 flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-semibold">Chat on WhatsApp</p>
-                  <p className="text-xs text-white/90">LEAPS Direct Contacts</p>
+                  <p className="text-sm font-semibold">Consult on WhatsApp</p>
+                  <p className="text-xs text-white/90">Direct Principal &amp; Operations Desk</p>
                 </div>
                 <button
                   type="button"
@@ -420,7 +442,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   <a
                     key={leader.phoneIntl}
                     href={`https://wa.me/${leader.phoneIntl}?text=${encodeURIComponent(
-                      'Assalam-o-Alaikum, I would like to connect with LEAPS regarding programmes or donations.'
+                      'Assalam-o-Alaikum, I would like to schedule a consulting discussion with LEAPS.'
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
