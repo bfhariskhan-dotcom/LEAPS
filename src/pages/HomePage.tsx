@@ -35,6 +35,7 @@ import { SmartImage } from '../components/SmartImage';
 import { EASE_OUT_EXPO, SlideIn, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
 import { SlideCarousel } from '../components/SlideCarousel';
 import { InsightModal } from '../components/InsightModal';
+import { CommitteesSection } from '../components/CommitteesSection';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
@@ -494,14 +495,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 7. TESTIMONIALS — 3 Short Quotes (Name, Title, Organisation) */}
+      {/* 6B. GOVERNANCE BODIES — Advisory (7) & Technical (3) Committees */}
+      <CommitteesSection />
+
+      {/* 7. TESTIMONIALS — Real Endorsements (Afridi Group, BRSP & School Network) */}
       <section className="py-20 lg:py-24 bg-white border-b border-[#E5DFD5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E5DFD5]">
             <SlideIn direction="left">
               <div>
                 <p className="text-xs uppercase tracking-widest font-semibold text-[#4F6A44] mb-2">
-                  Client Perspectives
+                  Client &amp; Partner Endorsements
                 </p>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-semibold text-[#1C1917] tracking-tight">
                   What Institutional Leaders Say
@@ -510,12 +514,12 @@ export const HomePage: React.FC<HomePageProps> = ({
             </SlideIn>
             <SlideIn direction="right" delay={0.08}>
               <p className="text-sm sm:text-base text-[#57534E] max-w-sm">
-                Direct feedback from medical education directors, principals, and academic heads.
+                Endorsements from CEOs and educational directors across hospitals, development programmes, and schools.
               </p>
             </SlideIn>
           </div>
 
-          <StaggerContainer className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerContainer className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {TESTIMONIALS.map((item, idx) => (
               <StaggerItem
                 key={item.name}
@@ -529,7 +533,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </span>
                       <Quote className="w-5 h-5 text-[#B69148] shrink-0" />
                     </div>
-                    <p className="font-display italic text-lg text-[#1C1917] leading-relaxed">
+                    <p className="font-display italic text-base sm:text-[17px] text-[#1C1917] leading-relaxed">
                       “{item.quote}”
                     </p>
                   </div>
@@ -538,7 +542,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {item.name}
                     </p>
                     <p className="text-xs sm:text-sm text-[#57534E] mt-0.5">
-                      {item.role} · {item.organisation}
+                      {item.role}, {item.organisation}
                     </p>
                   </div>
                 </article>

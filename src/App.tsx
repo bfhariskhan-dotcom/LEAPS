@@ -13,6 +13,7 @@ import { AboutPage } from './pages/AboutPage';
 import { InsightsPage } from './pages/InsightsPage';
 import { DonatePage } from './pages/DonatePage';
 import { ContactPage } from './pages/ContactPage';
+import { WorkWithUsPage } from './pages/WorkWithUsPage';
 import { PrivacyPolicyPage, TermsConditionsPage } from './pages/LegalPages';
 import { EASE_OUT_EXPO } from './components/MotionPrimitives';
 
@@ -23,6 +24,8 @@ const HASH_TO_PAGE: Record<string, PageRoute> = {
   '#programmes': 'services',
   '#insights': 'insights',
   '#impact': 'insights',
+  '#work-with-us': 'careers',
+  '#vacancies': 'careers',
   '#contact': 'contact',
   '#donate': 'donate',
   '#privacy-policy': 'privacy',
@@ -34,6 +37,7 @@ const PAGE_TO_HASH: Record<PageRoute, string> = {
   about: '#about',
   services: '#services',
   insights: '#insights',
+  careers: '#work-with-us',
   contact: '#contact',
   donate: '#donate',
   privacy: '#privacy-policy',
@@ -47,9 +51,9 @@ const SEO_META: Record<PageRoute, { title: string; description: string }> = {
       'We help institutions grow, comply, and deliver across Pakistan. Strategy, regulatory compliance, educator development, green schools, and safeguarding.',
   },
   about: {
-    title: 'About LEAPS – Leadership, Values & Story | Peshawar',
+    title: 'About LEAPS – Leadership, Committees & Story | Peshawar',
     description:
-      'Meet LEAPS (Learning Exchange & Partners Services) in Peshawar: Dr. Nasir Azam, Atal Rehman Sahibzada, our consulting directorates, and core values.',
+      'Meet LEAPS (Learning Exchange & Partners Services) in Peshawar: Dr. Nasir Azam, Atal Rehman Sahibzada, our 7-member Advisory Committee, 3-member Technical Committee, and core values.',
   },
   services: {
     title: 'Consulting Services – LEAPS Pakistan',
@@ -59,7 +63,12 @@ const SEO_META: Record<PageRoute, { title: string; description: string }> = {
   insights: {
     title: 'Insights & Selected Work – LEAPS Pakistan',
     description:
-      'Read LEAPS case studies, HEC/regulatory policy briefings, field gallery, philanthropic endowments, and consulting FAQs.',
+      'Read LEAPS case studies, HEC/regulatory policy briefings, executive endorsements, field gallery, philanthropic endowments, and consulting FAQs.',
+  },
+  careers: {
+    title: 'Work With Us & Vacancies – LEAPS Pakistan',
+    description:
+      'Explore current job openings, consultant roster calls, and research internships at Learning Exchange & Partners Services (LEAPS), Peshawar.',
   },
   contact: {
     title: 'Contact & Book Consultation – LEAPS Peshawar',
@@ -187,6 +196,7 @@ export default function App() {
               onSelectCauseAndDonate={handleSelectCauseAndDonate}
             />
           )}
+          {currentPage === 'careers' && <WorkWithUsPage />}
           {currentPage === 'donate' && <DonatePage initialCauseId={selectedCauseId} />}
           {currentPage === 'contact' && (
             <ContactPage initialServiceTitle={selectedContactService} />

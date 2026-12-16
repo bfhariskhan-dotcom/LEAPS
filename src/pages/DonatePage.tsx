@@ -116,7 +116,7 @@ const BankAccountPanel: React.FC = () => (
     <div className="flex items-center gap-2 pb-3 border-b border-[#DEC6AE]">
       <Building className="w-4 h-4 text-[#6F1D24] shrink-0" />
       <p className="text-xs uppercase tracking-wider font-semibold text-[#6F1D24]">
-        Bank Account Details
+        Donations &amp; Endowments Bank Account
       </p>
     </div>
     <div className="mt-1">

@@ -28,6 +28,7 @@ const NAV_ITEMS: { label: string; route: PageRoute }[] = [
   { label: 'About LEAPS', route: 'about' },
   { label: 'Services', route: 'services' },
   { label: 'Insights & Work', route: 'insights' },
+  { label: 'Work With Us', route: 'careers' },
   { label: 'Contact', route: 'contact' },
 ];
 
@@ -77,9 +78,9 @@ export const Layout: React.FC<LayoutProps> = ({
       <ScrollProgressBar />
       <CursorGlow />
 
-      {/* Top Navigation Bar — 5 Links Only, Zero Dropdowns:
-          Mobile (<md): ONLY Logo on left + 3-line Menu button on right.
-          Desktop (>=md): Logo — 5 clean links — Book a Consultation CTA. */}
+      {/* Top Navigation Bar:
+          Mobile (<lg): ONLY Logo on left + 3-line Menu button on right.
+          Desktop (>=lg): Logo — 6 single-line links — Book a Consultation CTA. */}
       <header
         className={`sticky top-0 z-40 transition-colors duration-200 border-b w-full ${
           scrolled
@@ -87,7 +88,7 @@ export const Layout: React.FC<LayoutProps> = ({
             : 'bg-white border-[#E5DFD5]/80'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4 md:gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Logo Image Only — Zero adjacent text or heading */}
           <button
             type="button"
@@ -105,10 +106,10 @@ export const Layout: React.FC<LayoutProps> = ({
             />
           </button>
 
-          {/* Zone 2: Desktop Single-Line Navigation (5 Links Only) */}
+          {/* Zone 2: Desktop Single-Line Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-8"
+            className="hidden lg:flex items-center gap-6 xl:gap-7"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = currentPage === item.route;
@@ -117,7 +118,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   key={item.route}
                   type="button"
                   onClick={() => handleNavClick(item.route)}
-                  className={`relative py-1.5 text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6F1D24] ${
+                  className={`relative py-1.5 text-[14px] xl:text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6F1D24] ${
                     isActive
                       ? 'text-[#6F1D24] font-semibold'
                       : 'text-[#44403C] hover:text-[#6F1D24]'
@@ -136,21 +137,21 @@ export const Layout: React.FC<LayoutProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Desktop Primary Action + Mobile 3-Line Menu Trigger */}
+          {/* Zone 3: Desktop Primary Action + Mobile/Tablet 3-Line Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1D24]"
+              className="hidden lg:inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 text-sm font-semibold text-white bg-[#6F1D24] hover:bg-[#54141A] active:scale-[0.98] rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1D24]"
             >
               <CalendarCheck className="w-4 h-4 shrink-0" />
-              <span>Book a Consultation</span>
+              <span>Book Consultation</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#E5DFD5] text-[#1C1917] hover:bg-[#F2EDE6] transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#E5DFD5] text-[#1C1917] hover:bg-[#F2EDE6] transition-colors cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -159,7 +160,7 @@ export const Layout: React.FC<LayoutProps> = ({
           </div>
         </div>
 
-        {/* Mobile Drawer containing 5 Nav Links + Consultation & Endowment actions */}
+        {/* Mobile Drawer containing Nav Links + Consultation & Endowment actions */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -167,7 +168,7 @@ export const Layout: React.FC<LayoutProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-              className="md:hidden border-t border-[#E5DFD5] bg-white px-4 py-4 shadow-lg"
+              className="lg:hidden border-t border-[#E5DFD5] bg-white px-4 py-4 shadow-lg"
             >
               <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
                 {NAV_ITEMS.map((item) => (

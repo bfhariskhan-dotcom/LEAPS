@@ -11,6 +11,7 @@ import {
 } from '../data/leapsData';
 import { SmartImage } from '../components/SmartImage';
 import { SlideIn, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
+import { CommitteesSection } from '../components/CommitteesSection';
 
 interface AboutPageProps {
   onNavigate: (page: PageRoute) => void;
@@ -218,6 +219,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
+          {/* Advisory & Technical Committees */}
+          <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+            <CommitteesSection compactHeading />
+          </div>
+
           {/* Secretariat Quick Footer Bar */}
           <SlideIn direction="up">
             <div className="bg-white border border-[#DEC6AE] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -248,10 +254,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('services')}
+                  onClick={() => onNavigate('careers')}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold border border-[#D8D0C3] hover:bg-[#F2EDE6] text-[#1C1917] transition-colors cursor-pointer"
                 >
-                  <span>Explore Services</span>
+                  <span>Work With Us</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

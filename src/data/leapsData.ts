@@ -3,10 +3,27 @@ export type PageRoute =
   | 'about'
   | 'services'
   | 'insights'
+  | 'careers'
   | 'contact'
   | 'donate'
   | 'privacy'
   | 'terms';
+
+export interface CommitteeMember {
+  index: string;
+  name: string;
+  roleNote?: string;
+}
+
+export interface VacancyItem {
+  id: string;
+  title: string;
+  category: 'Advisory Roster' | 'Programme Staff' | 'Internships';
+  location: string;
+  engagementType: string;
+  summary: string;
+  requirements: string[];
+}
 
 export interface DonationCause {
   id: string;
@@ -633,6 +650,95 @@ export const DIRECTORATES = [
   },
 ];
 
+export const ADVISORY_COMMITTEE: CommitteeMember[] = [
+  { index: '01', name: 'Dr. Zakia Ali', roleNote: 'Advisory Committee Member' },
+  { index: '02', name: 'Dr. Babar Shah', roleNote: 'Advisory Committee Member' },
+  { index: '03', name: 'Dr. Muhammad Jahanzeb Khan', roleNote: 'Advisory Committee Member' },
+  { index: '04', name: 'Ms. Nadia Sajjad', roleNote: 'Advisory Committee Member' },
+  { index: '05', name: 'Dr. Shafi Afridi', roleNote: 'Advisory Committee Member' },
+  { index: '06', name: 'Sikandar Azam Sahibzada', roleNote: 'Advisory Committee Member' },
+  { index: '07', name: 'Ms. Shumaila Zaib Khan', roleNote: 'Advisory Committee Member' },
+];
+
+export const TECHNICAL_COMMITTEE: CommitteeMember[] = [
+  { index: '01', name: 'Dr. Muhammad Jahanzeb Khan', roleNote: 'Technical Committee Member' },
+  { index: '02', name: 'Dr. Waqar', roleNote: 'Technical Committee Member' },
+  { index: '03', name: 'Dr. Umar Farooq Sahibzada', roleNote: 'Technical Committee Member' },
+];
+
+export const VACANCIES: VacancyItem[] = [
+  {
+    id: 'educator-support-consultant',
+    title: 'Senior Education & School Support Consultant',
+    category: 'Advisory Roster',
+    location: 'Peshawar & Field Travel (KP / Nationwide)',
+    engagementType: 'Roster / Project-Based Consultancy',
+    summary:
+      'Lead classroom quality audits, curriculum mapping, and Coordination for Leadership training cohorts across private and PPP partner campuses.',
+    requirements: [
+      'Masters or PhD in Education, Educational Leadership, or Curriculum Studies',
+      '5+ years directing school audits, faculty training, or academic QEC systems',
+      'Strong command of classroom observation and practical faculty coaching',
+    ],
+  },
+  {
+    id: 'regulatory-ppp-advisor',
+    title: 'Regulatory Compliance & PPP Specialist',
+    category: 'Advisory Roster',
+    location: 'Peshawar / Remote Hybrid',
+    engagementType: 'Senior Advisory / Contract',
+    summary:
+      'Prepare accreditation dossiers for colleges, medical/nursing groups, and Public-Private Partnership proposals across Pakistan.',
+    requirements: [
+      'Demonstrated track record with HEC, health council, or provincial PPP regulatory filings',
+      'Experience authoring institutional governance SOPs and policy briefs',
+      'High attention to compliance matrices and inspection timelines',
+    ],
+  },
+  {
+    id: 'safeguarding-autism-therapist',
+    title: 'Child Safeguarding & Developmental Care Specialist (Speech / CBT)',
+    category: 'Programme Staff',
+    location: 'Hayatabad, Peshawar',
+    engagementType: 'Full-Time / Part-Time Clinical & Field Role',
+    summary:
+      'Support partner school safeguarding rollouts while delivering speech therapy, behavioural support, and CBT for neurodiverse learners.',
+    requirements: [
+      'MS / BS (Hons) in Clinical Psychology, Speech-Language Pathology, or Special Education',
+      'Practical experience with autism care plans, CBT, and parent guidance workshops',
+      'Deep commitment to child dignity and safeguarding standards',
+    ],
+  },
+  {
+    id: 'green-schools-coordinator',
+    title: 'Climate Education & Green Schools Field Coordinator',
+    category: 'Programme Staff',
+    location: 'Peshawar, Nowshera & Mardan',
+    engagementType: 'Full-Time Programme Role',
+    summary:
+      'Coordinate WASH clean-water installations, green campus plantation projects, and climate literacy workshops across partner schools.',
+    requirements: [
+      'Degree in Environmental Sciences, Development Studies, or Civil/WASH Systems',
+      'Hands-on field coordination with school principals and community committees',
+      'Fluent in Urdu, Pashto, and English reporting',
+    ],
+  },
+  {
+    id: 'operations-research-fellow',
+    title: 'Research, Communications & Operations Intern',
+    category: 'Internships',
+    location: '11/137/F1 Hayatabad, Peshawar',
+    engagementType: '3 – 6 Month Fellowship',
+    summary:
+      'Assist LEAPS leadership with applied policy briefs, documentation, donor impact coordination, and multi-campus workshop logistics.',
+    requirements: [
+      'Final-year undergraduate or graduate in Social Sciences, Management, or Education',
+      'Strong English & Urdu writing and structured coordination habits',
+      'Passion for practical social sector and institutional development',
+    ],
+  },
+];
+
 export const NAME_MEANINGS = [
   {
     term: 'Learning',
@@ -738,27 +844,27 @@ export const WORK_GALLERY = [
 export const TESTIMONIALS = [
   {
     quote:
-      'LEAPS restructured our regulatory files and coached department heads, cutting our institutional approval timeline from six months to six weeks.',
-    name: 'Dr. Salman Khalid',
-    role: 'Director of Medical Education',
-    organisation: 'Private Hospital & Nursing Group, KP',
-    focus: 'Compliance & Institutional Setup',
+      'LEAPS is a much needed initiative who is managed by experienced and dedicated team who has delivered successfully in past on many occasions. We are deeply satisfied by their professional services.',
+    name: 'Mr. Shahjahan Afridi',
+    role: 'CEO',
+    organisation: 'Afridi Group of Hospitals and Colleges',
+    focus: 'Institutional Advisory & Healthcare Education',
   },
   {
     quote:
-      'After two terms of on-site classroom observation and Wise Coaching, faculty retention rose to 92% and lesson clarity transformed across 14 campuses.',
+      'Education, innovation, cultural exchange, and environmental stewardship are powerful drivers of sustainable and inclusive development. LEAPS represents a promising initiative that seeks to bridge knowledge, skills, technology, and community needs while promoting climate awareness and human well-being. I commend Dr. Nasir Azam, and his team for this forward-looking endeavour and wish LEAPS every success in empowering individuals, strengthening institutions, and creating lasting positive change in society.',
+    name: 'Dr. Tahir Rasheed',
+    role: 'CEO',
+    organisation: 'Balochistan Rural Support Programme (BRSP)',
+    focus: 'Development, Climate & Human Wellbeing',
+  },
+  {
+    quote:
+      'After two terms of on-site classroom observation and Wise Coaching, faculty retention rose noticeably and lesson clarity transformed across our partner campuses.',
     name: 'Tariq Mahmood Afridi',
     role: 'Principal',
     organisation: 'Al-Fajar Model School Network, Peshawar',
     focus: 'School & Educator Support',
-  },
-  {
-    quote:
-      'Their child safeguarding policies, WASH upgrades, and developmental CBT framework gave our schools auditable compliance and peace of mind.',
-    name: 'Shazia Bibi',
-    role: 'Senior Academic Coordinator',
-    organisation: 'Frontier Scholars Consortium, Nowshera',
-    focus: 'Safeguarding & Green Schools',
   },
 ];
 
